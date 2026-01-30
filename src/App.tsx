@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  Menu, X, Phone, MapPin, Clock, Facebook, Store, Truck, Package, 
-  Award, MessageCircle, Check, ChevronDown, Star, Heart, Sprout, Wheat
+  Menu, X, MapPin, Mail, Phone, Heart, Users, Coffee, 
+  Gamepad2, Palette, HandHeart, ChevronDown, Check, Calendar
 } from 'lucide-react';
 import { siteConfig } from './config/siteConfig';
 
@@ -9,7 +9,6 @@ export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeAccordion, setActiveAccordion] = useState<number | null>(null);
-  const [activeProductTab, setActiveProductTab] = useState<'porc' | 'boeuf' | 'volaille'>('porc');
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -26,64 +25,63 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-amber-50">
+    <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-teal-50">
       {/* Navigation */}
-      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        scrolled ? 'bg-white shadow-lg' : 'bg-white/95 backdrop-blur-sm shadow-md'
+      <nav className={`fixed w-full z-50 transition-all duration-300 ${
+        scrolled 
+          ? 'bg-white shadow-lg' 
+          : 'bg-white/95 backdrop-blur-sm shadow-md'
       }`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
             {/* Logo */}
             <div className="flex items-center space-x-3">
-              <div className="w-14 h-14 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center shadow-lg">
-                <Heart className="w-8 h-8 text-white fill-white" />
+              <div className="w-14 h-14 bg-gradient-to-br from-teal-500 to-cyan-600 rounded-full flex items-center justify-center shadow-lg">
+                <Coffee className="w-8 h-8 text-white" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-amber-900">
+                <h1 className="text-2xl font-black text-gray-900">
                   {siteConfig.shortName}
                 </h1>
-                <p className="text-sm text-amber-700">Circuit court • Qualité fermière</p>
+                <p className="text-sm text-teal-600 font-bold">de la Fontaine</p>
               </div>
             </div>
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-6">
-              <button onClick={() => scrollToSection('concept')} className="text-amber-900 hover:text-amber-600 transition-colors font-medium">
-                Notre histoire
+              <button onClick={() => scrollToSection('accueil')} className="text-gray-700 hover:text-teal-600 transition-colors font-semibold">
+                Accueil
               </button>
-              <button onClick={() => scrollToSection('produits')} className="text-amber-900 hover:text-amber-600 transition-colors font-medium">
-                Produits
+              <button onClick={() => scrollToSection('activites')} className="text-gray-700 hover:text-teal-600 transition-colors font-semibold">
+                Activités
               </button>
-              <button onClick={() => scrollToSection('temoignages')} className="text-amber-900 hover:text-amber-600 transition-colors font-medium">
-                Avis
+              <button onClick={() => scrollToSection('pourquoi')} className="text-gray-700 hover:text-teal-600 transition-colors font-semibold">
+                Le projet
               </button>
-              <button onClick={() => scrollToSection('contact')} className="bg-amber-600 text-white px-6 py-2.5 rounded-full hover:bg-amber-700 transition-all font-semibold shadow-md hover:shadow-lg">
-                Contact
+              <button onClick={() => scrollToSection('contact')} className="bg-gradient-to-r from-teal-500 to-cyan-600 text-white px-6 py-3 rounded-full hover:from-teal-600 hover:to-cyan-700 transition-all font-bold shadow-lg hover:shadow-xl hover:scale-105">
+                Nous contacter
               </button>
             </div>
 
             {/* Mobile Menu Button */}
-            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="md:hidden text-amber-900">
+            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="md:hidden text-gray-900">
               {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
 
           {/* Mobile Menu */}
           {isMenuOpen && (
-            <div className="md:hidden py-4 border-t border-amber-200">
+            <div className="md:hidden py-4 border-t border-teal-200">
               <div className="flex flex-col space-y-3">
-                <button onClick={() => scrollToSection('concept')} className="text-left py-2 text-amber-900">
-                  Notre histoire
-                </button>
-                <button onClick={() => scrollToSection('produits')} className="text-left py-2 text-amber-900">
-                  Produits
-                </button>
-                <button onClick={() => scrollToSection('temoignages')} className="text-left py-2 text-amber-900">
-                  Avis
-                </button>
-                <button onClick={() => scrollToSection('contact')} className="text-left py-2 bg-amber-600 text-white px-4 rounded-full">
-                  Contact
-                </button>
+                {['accueil', 'activites', 'pourquoi', 'contact'].map(section => (
+                  <button 
+                    key={section} 
+                    onClick={() => scrollToSection(section)} 
+                    className="text-left py-2 text-gray-700 hover:text-teal-600 capitalize font-semibold"
+                  >
+                    {section === 'pourquoi' ? 'Le projet' : section}
+                  </button>
+                ))}
               </div>
             </div>
           )}
@@ -91,376 +89,278 @@ export default function App() {
       </nav>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-20 bg-gradient-to-br from-amber-50 via-yellow-50 to-amber-100 relative overflow-hidden">
-        {/* Decorative pattern */}
-        <div className="absolute inset-0 opacity-5">
-          <div className="absolute top-0 left-0 w-full h-full" style={{
-            backgroundImage: `repeating-linear-gradient(45deg, transparent, transparent 35px, #F59E0B 35px, #F59E0B 70px)`
-          }}></div>
+      <section id="accueil" className="pt-32 pb-20 relative overflow-hidden">
+        {/* Pattern décoratif */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-20 left-10 w-40 h-40 bg-teal-400 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-20 right-10 w-60 h-60 bg-amber-400 rounded-full blur-3xl"></div>
+          <div className="absolute top-1/2 left-1/2 w-80 h-80 bg-rose-400 rounded-full blur-3xl"></div>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center bg-green-100 text-green-800 px-4 py-2 rounded-full text-sm font-bold mb-6 border-2 border-green-300">
-              <Sprout className="w-4 h-4 mr-2" />
-              Élevage responsable • Sans OGM
+          <div className="text-center">
+            {/* Badge */}
+            <div className="inline-flex items-center bg-gradient-to-r from-teal-100 to-cyan-100 text-teal-800 px-6 py-3 rounded-full text-sm font-bold mb-8 border-2 border-teal-300 shadow-md">
+              <Heart className="w-5 h-5 mr-2" />
+              Ouvert depuis {siteConfig.since}
             </div>
             
-            <h2 className="text-5xl md:text-7xl font-black text-amber-900 leading-tight mb-6">
+            <h1 className="text-5xl md:text-7xl font-black text-gray-900 mb-6 leading-tight">
               {siteConfig.hero.title}
-            </h2>
-            <p className="text-xl md:text-2xl text-amber-800 max-w-3xl mx-auto mb-10 leading-relaxed">
+            </h1>
+            
+            <p className="text-2xl md:text-3xl font-bold mb-4 bg-gradient-to-r from-teal-600 to-cyan-600 bg-clip-text text-transparent">
               {siteConfig.hero.subtitle}
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-              <a 
-                href={`tel:${siteConfig.contact.phone.replace(/\s/g, '')}`}
-                className="bg-amber-600 text-white px-10 py-5 rounded-full hover:bg-amber-700 transition-all font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105 flex items-center gap-3"
-              >
-                <Phone className="w-6 h-6" />
-                {siteConfig.contact.phone}
-              </a>
+            <p className="text-lg text-gray-700 mb-10 max-w-3xl mx-auto leading-relaxed">
+              {siteConfig.hero.description}
+            </p>
+
+            {/* Badges */}
+            <div className="flex flex-wrap justify-center gap-4 mb-12">
+              {siteConfig.hero.badges.map((badge, index) => (
+                <div key={index} className="bg-white px-6 py-3 rounded-full shadow-md border-2 border-teal-200 hover:border-teal-400 transition-colors">
+                  <span className="font-bold text-gray-800">{badge}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* CTA */}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button 
-                onClick={() => scrollToSection('produits')}
-                className="bg-white text-amber-600 px-10 py-5 rounded-full hover:bg-amber-50 transition-all font-bold text-lg shadow-lg border-2 border-amber-600"
+                onClick={() => scrollToSection('activites')}
+                className="bg-gradient-to-r from-teal-500 to-cyan-600 text-white px-10 py-5 rounded-full hover:from-teal-600 hover:to-cyan-700 transition-all font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105"
               >
-                Voir nos produits
+                Découvrir nos activités
+              </button>
+              <button 
+                onClick={() => scrollToSection('contact')}
+                className="bg-white text-gray-900 px-10 py-5 rounded-full hover:bg-gray-50 transition-all font-bold text-lg shadow-lg border-2 border-gray-900"
+              >
+                Nous rejoindre
               </button>
             </div>
-
-            <div className="flex flex-wrap gap-6 justify-center">
-              {siteConfig.hero.features.map((feature, index) => (
-                <div key={index} className="flex items-center bg-white px-5 py-3 rounded-full shadow-md border border-amber-200">
-                  <Check className="w-5 h-5 text-green-600 mr-2" />
-                  <span className="font-semibold text-amber-900">{feature}</span>
-                </div>
-              ))}
-            </div>
           </div>
 
-          {/* Stats */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-            <div className="bg-white rounded-2xl p-6 shadow-lg text-center border-2 border-amber-200">
-              <div className="text-4xl font-black text-amber-600 mb-2">4.6/5</div>
-              <div className="text-amber-900 font-semibold">Note clients</div>
-            </div>
-            <div className="bg-white rounded-2xl p-6 shadow-lg text-center border-2 border-amber-200">
-              <div className="text-4xl font-black text-amber-600 mb-2">0</div>
-              <div className="text-amber-900 font-semibold">Intermédiaire</div>
-            </div>
-            <div className="bg-white rounded-2xl p-6 shadow-lg text-center border-2 border-amber-200">
-              <div className="text-4xl font-black text-amber-600 mb-2">100%</div>
-              <div className="text-amber-900 font-semibold">Traçabilité</div>
+          {/* Image placeholder */}
+          <div className="mt-16 max-w-4xl mx-auto">
+            <div className="bg-gradient-to-br from-teal-100 via-sky-100 to-amber-100 rounded-3xl p-12 text-center border-4 border-white shadow-2xl">
+              <p className="text-6xl mb-4">☕🎲🎨</p>
+              <p className="text-2xl font-black text-gray-800 mb-2">Un lieu de vie convivial</p>
+              <p className="text-gray-600 font-semibold">Café, jeux, culture et solidarité au cœur du village</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Concept / Histoire */}
-      <section id="concept" className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-black text-amber-900 mb-4">
-              {siteConfig.concept.title}
-            </h2>
-            <p className="text-xl text-amber-700 max-w-3xl mx-auto">
-              {siteConfig.concept.subtitle}
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-12 mb-16">
-            <div className="space-y-6">
-              {siteConfig.concept.story.map((paragraph, index) => (
-                <p key={index} className="text-lg text-gray-700 leading-relaxed">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-
-            <div className="bg-gradient-to-br from-amber-100 to-yellow-100 rounded-2xl p-8 border-2 border-amber-300">
-              <h3 className="text-2xl font-black text-amber-900 mb-6">L'équipe</h3>
-              <div className="space-y-6">
-                {siteConfig.concept.team.map((member, index) => (
-                  <div key={index} className="border-l-4 border-amber-600 pl-4 py-2">
-                    <h4 className="font-bold text-amber-900 text-lg">{member.name}</h4>
-                    <p className="text-amber-700 font-semibold text-sm mb-1">{member.role}</p>
-                    <p className="text-gray-700">{member.description}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Notre élevage */}
-          <div className="bg-green-50 rounded-2xl p-8 md:p-12 border-2 border-green-200">
-            <h3 className="text-3xl font-black text-green-900 mb-8 text-center">
-              {siteConfig.elevage.title}
-            </h3>
-            
-            <div className="grid md:grid-cols-3 gap-8 mb-10">
-              {siteConfig.elevage.practices.map((practice, index) => (
-                <div key={index} className="bg-white rounded-xl p-6 shadow-md border border-green-200">
-                  <div className="flex items-center gap-3 mb-4">
-                    <Wheat className="w-8 h-8 text-green-600" />
-                    <div>
-                      <h4 className="font-black text-green-900 text-lg">{practice.animal}</h4>
-                      <p className="text-green-700 font-semibold text-sm">{practice.method}</p>
-                    </div>
-                  </div>
-                  <p className="text-gray-700 leading-relaxed">{practice.details}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="bg-white rounded-xl p-6 shadow-md">
-              <h4 className="font-black text-green-900 mb-4 text-center">Nos engagements</h4>
-              <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
-                {siteConfig.elevage.values.map((value, index) => (
-                  <div key={index} className="flex items-start gap-2">
-                    <Check className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">{value}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Produits */}
-      <section id="produits" className="py-20 bg-amber-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-black text-amber-900 mb-4">
-              {siteConfig.products.title}
-            </h2>
-            <p className="text-xl text-amber-700 max-w-3xl mx-auto">
-              {siteConfig.products.subtitle}
-            </p>
-          </div>
-
-          {/* Tabs */}
-          <div className="flex justify-center gap-4 mb-8 flex-wrap">
-            <button
-              onClick={() => setActiveProductTab('porc')}
-              className={`px-8 py-4 rounded-full font-bold text-lg transition-all ${
-                activeProductTab === 'porc'
-                  ? 'bg-amber-600 text-white shadow-lg'
-                  : 'bg-white text-amber-900 hover:bg-amber-100 border-2 border-amber-300'
-              }`}
-            >
-              🐷 Porc
-            </button>
-            <button
-              onClick={() => setActiveProductTab('boeuf')}
-              className={`px-8 py-4 rounded-full font-bold text-lg transition-all ${
-                activeProductTab === 'boeuf'
-                  ? 'bg-amber-600 text-white shadow-lg'
-                  : 'bg-white text-amber-900 hover:bg-amber-100 border-2 border-amber-300'
-              }`}
-            >
-              🐄 Bœuf
-            </button>
-            <button
-              onClick={() => setActiveProductTab('volaille')}
-              className={`px-8 py-4 rounded-full font-bold text-lg transition-all ${
-                activeProductTab === 'volaille'
-                  ? 'bg-amber-600 text-white shadow-lg'
-                  : 'bg-white text-amber-900 hover:bg-amber-100 border-2 border-amber-300'
-              }`}
-            >
-              🐔 Volaille
-            </button>
-          </div>
-
-          {/* Product Lists */}
-          <div className="bg-white rounded-2xl p-8 shadow-xl border-2 border-amber-200">
-            {activeProductTab === 'porc' && (
-              <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                {siteConfig.products.porc.items.map((item, index) => (
-                  <div key={index} className="flex justify-between items-center p-4 bg-amber-50 rounded-lg hover:bg-amber-100 transition-colors">
-                    <span className="font-semibold text-amber-900">{item.name}</span>
-                    <span className="font-bold text-amber-600">{item.price}</span>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {activeProductTab === 'boeuf' && (
-              <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                {siteConfig.products.boeuf.items.map((item, index) => (
-                  <div key={index} className="flex justify-between items-center p-4 bg-amber-50 rounded-lg hover:bg-amber-100 transition-colors">
-                    <span className="font-semibold text-amber-900">{item.name}</span>
-                    <span className="font-bold text-amber-600">{item.price}</span>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {activeProductTab === 'volaille' && (
-              <div className="text-center py-12">
-                <p className="text-xl text-amber-900 font-semibold mb-4">
-                  Poulets de chair élevés en plein air
-                </p>
-                <p className="text-amber-700 mb-6">Disponibles sur commande</p>
-                <a 
-                  href={`tel:${siteConfig.contact.phone.replace(/\s/g, '')}`}
-                  className="inline-flex items-center gap-2 bg-amber-600 text-white px-6 py-3 rounded-full hover:bg-amber-700 transition-all font-bold"
-                >
-                  <Phone className="w-5 h-5" />
-                  Nous contacter
-                </a>
-              </div>
-            )}
-
-            <div className="mt-8 p-4 bg-yellow-50 border-2 border-yellow-300 rounded-lg">
-              <p className="text-amber-900 font-semibold text-center">{siteConfig.products.note}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Comment ça marche */}
+      {/* À propos */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-black text-amber-900 mb-4">
-              {siteConfig.howItWorks.title}
+            <h2 className="text-5xl font-black text-gray-900 mb-4">
+              {siteConfig.about.title}
             </h2>
-            <p className="text-xl text-amber-700">
-              {siteConfig.howItWorks.subtitle}
+            <p className="text-2xl font-bold text-teal-600 mb-6">{siteConfig.about.mission}</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-12 mb-16">
+            <div>
+              <p className="text-lg text-gray-700 leading-relaxed mb-6">
+                {siteConfig.about.description}
+              </p>
+              <p className="text-lg text-gray-700 leading-relaxed">
+                {siteConfig.about.vision}
+              </p>
+            </div>
+
+            <div className="bg-gradient-to-br from-rose-50 to-pink-50 rounded-2xl p-8 border-2 border-rose-200 shadow-lg">
+              <h3 className="text-2xl font-black text-gray-900 mb-6 text-center">Nos valeurs</h3>
+              <div className="space-y-4">
+                {siteConfig.about.values.slice(0, 3).map((value, index) => (
+                  <div key={index} className="flex items-start gap-3 bg-white p-4 rounded-xl border border-rose-200">
+                    <span className="text-3xl">{value.icon}</span>
+                    <div>
+                      <h4 className="font-black text-gray-900">{value.title}</h4>
+                      <p className="text-sm text-gray-600">{value.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Toutes les valeurs */}
+          <div className="grid md:grid-cols-3 gap-6">
+            {siteConfig.about.values.slice(3).map((value, index) => (
+              <div key={index} className="bg-gradient-to-br from-sky-50 to-cyan-50 rounded-xl p-6 text-center border-2 border-sky-200 shadow-md hover:shadow-lg transition-shadow">
+                <div className="text-5xl mb-4">{value.icon}</div>
+                <h3 className="text-xl font-black text-gray-900 mb-2">{value.title}</h3>
+                <p className="text-gray-600">{value.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Activités */}
+      <section id="activites" className="py-20 bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-5xl font-black text-gray-900 mb-4">
+              {siteConfig.activities.title}
+            </h2>
+            <p className="text-xl text-gray-600">
+              {siteConfig.activities.subtitle}
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 mb-16">
-            {siteConfig.howItWorks.options.map((option, index) => (
-              <div key={index} className="bg-gradient-to-br from-amber-50 to-yellow-50 rounded-2xl p-8 border-2 border-amber-300 shadow-lg">
+          <div className="grid md:grid-cols-2 gap-6">
+            {siteConfig.activities.categories.map((category, index) => (
+              <div key={index} className={`bg-gradient-to-br ${category.color} rounded-2xl p-8 text-white shadow-xl hover:shadow-2xl transition-all transform hover:scale-105`}>
                 <div className="flex items-center gap-4 mb-6">
-                  {option.icon === 'Store' && <Store className="w-12 h-12 text-amber-600" />}
-                  {option.icon === 'Truck' && <Truck className="w-12 h-12 text-amber-600" />}
-                  <h3 className="text-2xl font-black text-amber-900">{option.title}</h3>
+                  <div className="text-6xl">{category.icon}</div>
+                  <div>
+                    <h3 className="text-3xl font-black">{category.title}</h3>
+                    <p className="text-white/90 font-semibold">{category.description}</p>
+                  </div>
                 </div>
                 
-                <div className="space-y-3 mb-6">
-                  {option.steps.map((step, idx) => (
-                    <div key={idx} className="flex items-start gap-3">
-                      <div className="w-8 h-8 bg-amber-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
-                        {idx + 1}
-                      </div>
-                      <p className="text-gray-700 pt-1">{step}</p>
-                    </div>
+                <ul className="space-y-3">
+                  {category.items.map((item, idx) => (
+                    <li key={idx} className="flex items-center gap-2">
+                      <Check className="w-5 h-5 flex-shrink-0" />
+                      <span className="font-semibold">{item}</span>
+                    </li>
                   ))}
-                </div>
-
-                <div className="bg-white rounded-lg p-4 border border-amber-200">
-                  <p className="text-amber-900 font-semibold">{option.info}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Secteurs de livraison */}
-          <div className="bg-green-50 rounded-2xl p-8 border-2 border-green-200">
-            <h3 className="text-2xl font-black text-green-900 mb-6 text-center">
-              {siteConfig.howItWorks.livraison.title}
-            </h3>
-            <p className="text-center text-green-800 mb-8 font-semibold">
-              {siteConfig.howItWorks.livraison.description}
-            </p>
-            
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-              {siteConfig.howItWorks.livraison.secteurs.map((secteur, index) => (
-                <div key={index} className="bg-white rounded-lg p-3 text-center font-semibold text-green-900 border border-green-200">
-                  {secteur}
-                </div>
-              ))}
-            </div>
-
-            <p className="text-center text-green-700 font-medium">{siteConfig.howItWorks.livraison.note}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Services */}
-      <section className="py-20 bg-amber-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-4xl md:text-5xl font-black text-amber-900 mb-12 text-center">
-            {siteConfig.services.title}
-          </h2>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {siteConfig.services.list.map((service, index) => (
-              <div key={index} className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow border-2 border-amber-200">
-                <div className="w-14 h-14 bg-amber-600 rounded-full flex items-center justify-center mb-4">
-                  {service.icon === 'Package' && <Package className="w-7 h-7 text-white" />}
-                  {service.icon === 'Award' && <Award className="w-7 h-7 text-white" />}
-                  {service.icon === 'MessageCircle' && <MessageCircle className="w-7 h-7 text-white" />}
-                  {service.icon === 'Phone' && <Phone className="w-7 h-7 text-white" />}
-                </div>
-                <h3 className="text-xl font-black text-amber-900 mb-3">{service.title}</h3>
-                <p className="text-gray-700 leading-relaxed">{service.description}</p>
+                </ul>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Témoignages */}
-      <section id="temoignages" className="py-20 bg-white">
+      {/* Pourquoi le Bistro */}
+      <section id="pourquoi" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-black text-amber-900 mb-4">
-              {siteConfig.testimonials.title}
+          <div className="text-center mb-16">
+            <h2 className="text-5xl font-black text-gray-900 mb-4">
+              {siteConfig.whyUs.title}
             </h2>
-            <div className="flex items-center justify-center gap-2 mb-2">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className={`w-8 h-8 ${i < Math.floor(siteConfig.testimonials.rating) ? 'text-yellow-500 fill-yellow-500' : 'text-gray-300'}`} />
-              ))}
-            </div>
-            <p className="text-xl text-amber-700">{siteConfig.testimonials.subtitle}</p>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              {siteConfig.whyUs.subtitle}
+            </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {siteConfig.testimonials.reviews.map((review, index) => (
-              <div key={index} className="bg-amber-50 rounded-xl p-6 border-2 border-amber-200 shadow-md">
-                <div className="flex items-center gap-1 mb-3">
-                  {[...Array(review.rating)].map((_, i) => (
-                    <Star key={i} className="w-5 h-5 text-yellow-500 fill-yellow-500" />
-                  ))}
-                </div>
-                <p className="text-gray-700 mb-4 italic">"{review.text}"</p>
-                <div className="flex justify-between items-center">
-                  <p className="font-bold text-amber-900">{review.author}</p>
-                  <p className="text-sm text-amber-700">{review.date}</p>
-                </div>
+            {siteConfig.whyUs.reasons.map((reason, index) => (
+              <div key={index} className="bg-gradient-to-br from-teal-50 to-cyan-50 rounded-xl p-6 border-2 border-teal-200 hover:border-teal-400 transition-colors shadow-md">
+                <div className="text-5xl mb-4">{reason.icon}</div>
+                <h3 className="text-xl font-black text-gray-900 mb-2">{reason.title}</h3>
+                <p className="text-gray-700">{reason.description}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Saint-Thélo */}
+      <section className="py-20 bg-gradient-to-br from-purple-50 via-pink-50 to-rose-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-5xl font-black text-gray-900 mb-4">
+              {siteConfig.village.title}
+            </h2>
+            <p className="text-xl font-bold text-purple-600 mb-4">
+              {siteConfig.village.subtitle}
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="bg-white rounded-2xl p-8 border-2 border-purple-200 shadow-lg">
+              <p className="text-gray-700 leading-relaxed mb-6">{siteConfig.village.description}</p>
+              <p className="font-bold text-purple-600 mb-4">{siteConfig.village.population}</p>
+              
+              <h3 className="font-black text-gray-900 mb-3">Patrimoine</h3>
+              <ul className="space-y-2">
+                {siteConfig.village.heritage.map((item, index) => (
+                  <li key={index} className="flex items-center gap-2 text-gray-700">
+                    <Check className="w-5 h-5 text-purple-600" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="bg-white rounded-2xl p-8 border-2 border-rose-200 shadow-lg">
+              <h3 className="font-black text-gray-900 mb-6">Proximité</h3>
+              <div className="space-y-4">
+                {siteConfig.village.proximity.map((item, index) => (
+                  <div key={index} className="flex items-center gap-3 p-4 bg-rose-50 rounded-xl">
+                    <MapPin className="w-6 h-6 text-rose-600" />
+                    <span className="font-semibold text-gray-800">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* S'impliquer */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-5xl font-black text-gray-900 mb-4">
+              {siteConfig.getInvolved.title}
+            </h2>
+            <p className="text-xl text-gray-600">
+              {siteConfig.getInvolved.subtitle}
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {siteConfig.getInvolved.ways.map((way, index) => (
+              <div key={index} className="bg-gradient-to-br from-amber-50 to-yellow-50 rounded-xl p-6 text-center border-2 border-amber-200 hover:border-amber-400 transition-colors shadow-md">
+                <div className="text-5xl mb-4">{way.icon}</div>
+                <h3 className="text-xl font-black text-gray-900 mb-3">{way.title}</h3>
+                <p className="text-gray-700">{way.description}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center mt-12">
+            <button 
+              onClick={() => scrollToSection('contact')}
+              className="bg-gradient-to-r from-amber-500 to-orange-600 text-white px-10 py-5 rounded-full hover:from-amber-600 hover:to-orange-700 transition-all font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105"
+            >
+              {siteConfig.getInvolved.cta}
+            </button>
           </div>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="py-20 bg-amber-50">
+      <section className="py-20 bg-gradient-to-br from-sky-50 to-teal-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-4xl md:text-5xl font-black text-amber-900 mb-12 text-center">
+          <h2 className="text-5xl font-black text-gray-900 mb-12 text-center">
             {siteConfig.faq.title}
           </h2>
 
           <div className="space-y-4">
             {siteConfig.faq.questions.map((item, index) => (
-              <div key={index} className="bg-white rounded-xl overflow-hidden border-2 border-amber-200 shadow-md">
+              <div key={index} className="bg-white rounded-xl overflow-hidden border-2 border-teal-200 shadow-md">
                 <button
                   onClick={() => setActiveAccordion(activeAccordion === index ? null : index)}
-                  className="w-full px-6 py-5 text-left flex items-center justify-between hover:bg-amber-50 transition-colors"
+                  className="w-full px-6 py-5 text-left flex items-center justify-between hover:bg-teal-50 transition-colors"
                 >
-                  <span className="font-bold text-amber-900 text-lg pr-4">{item.question}</span>
+                  <span className="font-black text-gray-900 text-lg pr-4">{item.question}</span>
                   <ChevronDown 
-                    className={`w-6 h-6 text-amber-600 flex-shrink-0 transition-transform ${activeAccordion === index ? 'rotate-180' : ''}`}
+                    className={`w-6 h-6 text-teal-600 flex-shrink-0 transition-transform ${activeAccordion === index ? 'rotate-180' : ''}`}
                   />
                 </button>
                 {activeAccordion === index && (
-                  <div className="px-6 py-5 bg-amber-50 border-t border-amber-200">
+                  <div className="px-6 py-5 bg-teal-50 border-t-2 border-teal-200">
                     <p className="text-gray-700 leading-relaxed">{item.answer}</p>
                   </div>
                 )}
@@ -470,104 +370,78 @@ export default function App() {
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section id="contact" className="py-20 bg-gradient-to-br from-amber-600 to-amber-800 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-black mb-4">
-              {siteConfig.finalCTA.title}
-            </h2>
-            <p className="text-xl text-amber-100 max-w-3xl mx-auto">
-              {siteConfig.finalCTA.subtitle}
-            </p>
-          </div>
+      {/* Contact */}
+      <section id="contact" className="py-20 bg-gradient-to-r from-teal-500 via-cyan-600 to-sky-600 text-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-5xl font-black mb-6">
+            Venez nous rendre visite !
+          </h2>
+          <p className="text-2xl mb-12 text-white/90">
+            Le Bistro de la Fontaine vous accueille au cœur de Saint-Thélo
+          </p>
 
-          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {/* Téléphone */}
-            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border-2 border-white/20">
-              <Phone className="w-12 h-12 mx-auto mb-4" />
-              <h3 className="text-xl font-bold mb-3">Téléphone</h3>
-              <a 
-                href={`tel:${siteConfig.contact.phone.replace(/\s/g, '')}`}
-                className="text-2xl font-black hover:text-amber-200 transition-colors"
-              >
-                {siteConfig.contact.phone}
-              </a>
-            </div>
-
-            {/* Boucherie */}
-            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border-2 border-white/20">
+          <div className="grid md:grid-cols-2 gap-6 mb-12">
+            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border-2 border-white/20">
               <MapPin className="w-12 h-12 mx-auto mb-4" />
-              <h3 className="text-xl font-bold mb-3">Boucherie</h3>
-              <p className="text-amber-100">
-                {siteConfig.contact.address.boucherie.street}<br />
-                {siteConfig.contact.address.boucherie.postalCode} {siteConfig.contact.address.boucherie.city}
+              <h3 className="text-2xl font-black mb-3">Adresse</h3>
+              <p className="text-lg">
+                {siteConfig.address.street}<br />
+                {siteConfig.address.postalCode} {siteConfig.address.city}
               </p>
             </div>
 
-            {/* Horaires */}
-            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border-2 border-white/20">
-              <Clock className="w-12 h-12 mx-auto mb-4" />
-              <h3 className="text-xl font-bold mb-3">Horaires</h3>
-              {siteConfig.hours.details.map((item, index) => (
-                <p key={index} className="text-sm text-amber-100 mb-1">
-                  <span className="font-semibold">{item.day}</span><br />{item.hours}
-                </p>
-              ))}
+            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border-2 border-white/20">
+              <Heart className="w-12 h-12 mx-auto mb-4" />
+              <h3 className="text-2xl font-black mb-3">Ouvert à tous</h3>
+              <p className="text-lg">
+                Un lieu convivial pour<br />
+                tous les Thélotais et visiteurs
+              </p>
             </div>
           </div>
 
-          <div className="text-center mt-12">
-            <a 
-              href={siteConfig.social.facebookUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 bg-white text-amber-600 px-8 py-4 rounded-full hover:bg-amber-50 transition-all font-bold text-lg shadow-xl"
-            >
-              <Facebook className="w-6 h-6" />
-              Suivez-nous sur Facebook
-            </a>
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border-2 border-white/20">
+            <p className="text-lg mb-4">
+              Pour toute question, suggestion ou pour rejoindre l'aventure,<br />
+              n'hésitez pas à passer nous voir au Bistro !
+            </p>
+            <p className="text-white/80 font-semibold">
+              {siteConfig.practical.note}
+            </p>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-amber-900 text-white py-12">
+      <footer className="bg-gray-900 text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-8 mb-8">
             <div>
-              <h3 className="text-xl font-bold mb-4">Contact</h3>
-              <div className="space-y-2 text-amber-200">
-                <p className="flex items-center gap-2">
-                  <Phone className="w-4 h-4" />
-                  {siteConfig.contact.phone}
-                </p>
-                <p className="flex items-center gap-2">
-                  <Facebook className="w-4 h-4" />
-                  {siteConfig.social.facebook}
-                </p>
-              </div>
+              <h3 className="text-xl font-black mb-4">{siteConfig.name}</h3>
+              <p className="text-gray-400">{siteConfig.tagline}</p>
+              <p className="text-gray-500 text-sm mt-2">{siteConfig.legalName}</p>
             </div>
 
             <div>
-              <h3 className="text-xl font-bold mb-4">Boucherie</h3>
-              <p className="text-amber-200">
-                {siteConfig.contact.address.boucherie.street}<br />
-                {siteConfig.contact.address.boucherie.postalCode} {siteConfig.contact.address.boucherie.city}
+              <h3 className="text-xl font-black mb-4">Adresse</h3>
+              <p className="text-gray-400">
+                {siteConfig.address.street}<br />
+                {siteConfig.address.postalCode} {siteConfig.address.city}<br />
+                {siteConfig.address.region}
               </p>
             </div>
 
             <div>
-              <h3 className="text-xl font-bold mb-4">Élevage</h3>
-              <p className="text-amber-200">
-                {siteConfig.contact.address.elevage.lieuDit}<br />
-                {siteConfig.contact.address.elevage.postalCode} {siteConfig.contact.address.elevage.city}
+              <h3 className="text-xl font-black mb-4">Un projet citoyen</h3>
+              <p className="text-gray-400">
+                Le Bistro de la Fontaine est géré par des bénévoles passionnés au service du lien social à Saint-Thélo.
               </p>
             </div>
           </div>
 
-          <div className="border-t border-amber-700 pt-8 text-center text-amber-200">
-            <p>© {new Date().getFullYear()} {siteConfig.businessName} - Jean-Christophe Tachon & Aude Carré</p>
+          <div className="border-t border-gray-800 pt-8 text-center text-gray-400">
+            <p>© {new Date().getFullYear()} {siteConfig.legalName} - Tous droits réservés</p>
+            <p className="text-sm mt-2">Association loi 1901 • SIRET {siteConfig.siret}</p>
           </div>
         </div>
       </footer>

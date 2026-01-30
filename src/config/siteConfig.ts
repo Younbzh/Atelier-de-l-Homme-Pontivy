@@ -1,318 +1,260 @@
 export const siteConfig = {
-  // Informations générales
-  businessName: "Vente directe de viandes en Centre Bretagne",
-  shortName: "Tachon - Tata Aude",
-  tagline: "Circuit court • Élevage responsable • Viandes de qualité",
-  description: "Vente directe de viandes en circuit court : porcs sur paille, bœufs charolais à l'herbe, volailles. Boucherie à Trévé + livraison à domicile dans le Centre Bretagne.",
+  // IDENTITÉ
+  name: "Le Bistro de la Fontaine",
+  shortName: "Le Bistro",
+  tagline: "Bistrot associatif intergénérationnel",
+  slogan: "Un lieu de vie, de partage et de convivialité",
+  since: "2025",
+  legalName: "Le Bistrot Associatif Thélotais",
+  siret: "988019949 00011",
   
-  // Coordonnées
-  contact: {
-    phone: "06 50 70 25 35",
-    email: "", // Pas d'email mentionné
-    address: {
-      boucherie: {
-        street: "ZA de Bellevue",
-        city: "Trévé",
-        postalCode: "22600",
-        region: "Bretagne",
-        country: "France"
-      },
-      elevage: {
-        lieuDit: "Lieu-dit Kerrouault",
-        city: "Saint-Mayeux",
-        postalCode: "22320"
-      }
-    }
-  },
-
-  // Réseaux sociaux
-  social: {
-    facebook: "Vente directe de viandes en Centre Bretagne",
-    facebookUrl: "https://www.facebook.com/profile.php?id=100063558234567",
-    instagram: "",
-    linkedin: ""
-  },
-
-  // Horaires
-  hours: {
-    boucherie: "Mardi au vendredi : 9h - 12h30 et 14h - 18h • Samedi : 9h - 12h30",
-    details: [
-      { day: "Lundi", hours: "Fermé" },
-      { day: "Mardi - Vendredi", hours: "9h - 12h30 • 14h - 18h" },
-      { day: "Samedi", hours: "9h - 12h30" },
-      { day: "Dimanche", hours: "Fermé" }
-    ]
-  },
-
-  // Hero Section
+  // HERO
   hero: {
-    title: "Du producteur à votre assiette",
-    subtitle: "Viandes de qualité en circuit court : élevées sur notre ferme à Saint-Mayeux, transformées par nos bouchers à Trévé, livrées chez vous.",
-    cta: {
-      primary: "Appeler pour commander",
-      secondary: "Découvrir nos produits"
-    },
-    features: [
-      "Porcs sur paille sans OGM",
-      "Bœufs à l'herbe",
-      "Livraison à domicile"
+    title: "Le Bistro de la Fontaine",
+    subtitle: "Lieu convivial, intergénérationnel, ouvert à tous",
+    description: "Au cœur de Saint-Thélo, le Bistro de la Fontaine est bien plus qu'un simple café : c'est un lieu de vie associatif qui rassemble les habitants autour de moments de partage, de jeux et de convivialité.",
+    cta: "Découvrir le lieu",
+    badges: [
+      "Ouvert à tous",
+      "Ambiance conviviale",
+      "Activités variées"
     ]
   },
 
-  // Concept / Histoire
-  concept: {
-    title: "Notre histoire",
-    subtitle: "De l'élevage familial à la vente directe",
-    story: [
-      "En 2009, nous reprenons la ferme porcine familiale à Saint-Mayeux. En 2012, nous ajoutons l'élevage bovin. Après un incendie en 2014, nous décidons de nous lancer dans la vente directe pour créer du lien avec nos clients.",
-      "Depuis 2016, nous livrons nos colis de viande personnalisés partout dans le Centre Bretagne. En novembre 2022, nous ouvrons notre boucherie à Trévé avec une équipe de 4 bouchers professionnels.",
-      "Aujourd'hui, Jean-Christophe s'occupe de l'élevage et Aude (surnommée 'Tata Aude') gère la partie commerciale et les livraisons."
-    ],
-    team: [
-      {
-        name: "Jean-Christophe Tachon",
-        role: "Éleveur",
-        description: "Responsable de l'élevage porcin et bovin à Saint-Mayeux"
-      },
-      {
-        name: "Aude Carré (Tata Aude)",
-        role: "Responsable commerciale",
-        description: "Gestion de la boucherie, des commandes et des livraisons"
-      },
-      {
-        name: "Équipe de bouchers",
-        role: "4 professionnels qualifiés",
-        description: "Découpe et transformation artisanale de nos viandes"
-      }
-    ]
-  },
-
-  // Notre élevage
-  elevage: {
-    title: "Notre élevage responsable",
-    subtitle: "Des animaux élevés dans le respect et la transparence",
-    practices: [
-      {
-        animal: "Porcs",
-        method: "Sur paille",
-        details: "Élevés sur paille, nourris avec les céréales de notre ferme (sans OGM). Nos cochons vivent en plein air et bénéficient d'un environnement sain et naturel."
-      },
-      {
-        animal: "Bovins Charolais",
-        method: "À l'herbe",
-        details: "Nourris à l'herbe, complétée par des betteraves et de l'épeautre cultivés sur notre exploitation. Élevage extensif qui respecte le rythme naturel des animaux."
-      },
-      {
-        animal: "Volailles",
-        method: "Sur commande",
-        details: "Poulets de chair élevés en plein air, disponibles sur commande pour garantir fraîcheur et qualité."
-      }
-    ],
-    values: [
-      "Alimentation 100% végétale sans OGM",
-      "Élevage sur paille et en plein air",
-      "Traçabilité totale de la ferme à l'assiette",
-      "Respect du bien-être animal",
-      "Circuit court : 0 intermédiaire"
-    ]
-  },
-
-  // Produits avec tarifs
-  products: {
-    title: "Nos produits",
-    subtitle: "Tarifs au kg • Composition libre de vos colis",
-    
-    porc: {
-      category: "Porc",
-      items: [
-        { name: "Saucisse", price: "8€50/kg" },
-        { name: "Brochettes", price: "15€/kg" },
-        { name: "Saucisse chorizo", price: "10€50/kg" },
-        { name: "Saucisse provençale", price: "10€50/kg" },
-        { name: "Saucisse oignons", price: "10€50/kg" },
-        { name: "Chair à saucisse", price: "7€50/kg" },
-        { name: "Chair à provençale", price: "9€50/kg" },
-        { name: "Chair à chorizo", price: "9€50/kg" },
-        { name: "Côte de porc", price: "6€50/kg" },
-        { name: "Rôti", price: "7€50/kg" },
-        { name: "Filet mignon (selon dispo)", price: "13€/kg" },
-        { name: "Jarret", price: "5€50/kg" },
-        { name: "Tranche de lard", price: "7€50/kg" },
-        { name: "Chipo", price: "11€50/kg" },
-        { name: "Rillettes", price: "18€/kg" },
-        { name: "Pâté de tête", price: "12€95/kg" },
-        { name: "Pâté", price: "11€/kg" },
-        { name: "Pâté de chair", price: "11€/kg" },
-        { name: "Escalope", price: "9€/kg" },
-        { name: "Palette (pièce 2kg env)", price: "6€/kg" },
-        { name: "Sauté de porc", price: "7€/kg" },
-        { name: "Rognon (selon dispo)", price: "3€/kg" },
-        { name: "Pieds", price: "2€50/kg" },
-        { name: "Ribs (selon dispo)", price: "6€/kg" },
-        { name: "Tête", price: "3€/kg" },
-        { name: "Rouelle", price: "6€/kg" },
-        { name: "Foie", price: "3€50/kg" },
-        { name: "Gorge", price: "3€50/kg" },
-        { name: "Paupiettes de porc", price: "12€/kg" },
-        { name: "Jambon nat à cuire", price: "6€/kg (env. 10kg)" }
-      ]
-    },
-
-    boeuf: {
-      category: "Bœuf Charolais",
-      items: [
-        { name: "Rosbeef", price: "19€/kg" },
-        { name: "Beefsteak", price: "19€/kg" },
-        { name: "Merguez", price: "11€50/kg" },
-        { name: "Faux filet", price: "22€/kg" },
-        { name: "Bourguignon", price: "11€/kg" },
-        { name: "Pièce à fondue", price: "20€/kg" },
-        { name: "Steack haché", price: "13€/kg" },
-        { name: "Viande hachée", price: "13€/kg" },
-        { name: "Côtes", price: "22€/kg" },
-        { name: "Entrecôte", price: "23€/kg" },
-        { name: "Plat de côtes", price: "6€/kg" },
-        { name: "Filet", price: "35€/kg" },
-        { name: "Bavette aloyau", price: "21€/kg" },
-        { name: "Paleron", price: "12€/kg" },
-        { name: "Poire", price: "20€/kg" },
-        { name: "Onglet", price: "20€/kg" },
-        { name: "Araignée", price: "20€/kg" },
-        { name: "Surprise", price: "22€/kg" },
-        { name: "Basse côtes", price: "13€/kg" },
-        { name: "Jarret", price: "9€/kg" },
-        { name: "Rumsteck", price: "22€/kg" },
-        { name: "Foie", price: "8€/kg" },
-        { name: "Rognons", price: "8€/kg" },
-        { name: "Langue", price: "13€/kg" },
-        { name: "Hampe", price: "20€/kg" },
-        { name: "Tournedos", price: "25€/kg" },
-        { name: "Hachis parmentier barquette 450gr", price: "6€50/barquette" }
-      ]
-    },
-
-    volaille: {
-      category: "Volailles (sur commande)",
-      items: [
-        { name: "Poulet de chair", price: "Sur commande" }
-      ]
-    },
-
-    note: "Tous les prix peuvent varier selon disponibilités. Composition libre de votre colis : pas de poids imposé !"
-  },
-
-  // Comment ça marche
-  howItWorks: {
-    title: "Comment ça marche ?",
-    subtitle: "2 façons de profiter de nos viandes de qualité",
-    
-    options: [
-      {
-        title: "À la boucherie",
-        icon: "Store",
-        steps: [
-          "Venez nous rendre visite à Trévé",
-          "Choisissez vos produits avec nos bouchers",
-          "Repartez avec votre viande fraîche",
-          "Paiement : CB, chèque ou espèces"
-        ],
-        info: "Pas besoin de réserver, sauf pour les grosses commandes"
-      },
-      {
-        title: "Livraison à domicile",
-        icon: "Truck",
-        steps: [
-          "Composez votre colis (poids libre)",
-          "Commandez avant dimanche soir",
-          "Recevez votre livraison le samedi suivant",
-          "Paiement à la livraison : chèque ou espèces"
-        ],
-        info: "Frais de transport : 3€ à 4€ selon secteur"
-      }
-    ],
-
-    livraison: {
-      title: "Nos secteurs de livraison",
-      description: "Livraisons le samedi dans tout le Centre Bretagne",
-      secteurs: [
-        "Loudéac et communes proches",
-        "Pontivy et environs",
-        "Mûr-de-Bretagne",
-        "Rostrenen",
-        "Merdrignac",
-        "Saint-Mayeux",
-        "La Chèze",
-        "Plémet"
-      ],
-      note: "Calendrier des tournées disponible sur notre page Facebook"
+  // ADRESSE & CONTACT
+  address: {
+    street: "6 Place de la Mairie",
+    city: "Saint-Thélo",
+    postalCode: "22460",
+    region: "Bretagne",
+    department: "Côtes-d'Armor",
+    coordinates: {
+      lat: 48.2289,
+      lng: -2.8556
     }
   },
 
-  // Services
-  services: {
-    title: "Nos services",
-    list: [
+  contact: {
+    email: "contact@bistrodelafontaine.fr", // À confirmer
+    phone: "", // À confirmer
+    facebook: "", // À confirmer
+    instagram: "" // À confirmer
+  },
+
+  // À PROPOS
+  about: {
+    title: "Notre histoire",
+    mission: "Créer du lien social et redynamiser le village",
+    description: "Le Bistro de la Fontaine est né en 2025 d'une volonté collective : redonner vie au centre du village de Saint-Thélo en créant un espace de rencontre chaleureux et inclusif.",
+    vision: "Dans un petit village rural comme Saint-Thélo, les lieux de convivialité sont essentiels. Le Bistro de la Fontaine a été créé pour répondre à ce besoin : offrir à tous les habitants, quels que soient leur âge et leur origine, un endroit où se retrouver, échanger et créer des liens.",
+    values: [
       {
-        title: "Colis personnalisés",
-        description: "Composez votre colis selon vos envies : pas de poids imposé, vous choisissez exactement ce que vous voulez.",
-        icon: "Package"
+        icon: "👥",
+        title: "Intergénérationnel",
+        description: "Des activités pour tous les âges, des enfants aux seniors"
       },
       {
-        title: "Découpe professionnelle",
-        description: "4 bouchers qualifiés assurent la découpe et la transformation de nos viandes dans les règles de l'art.",
-        icon: "Award"
+        icon: "🤝",
+        title: "Solidarité",
+        description: "Un lieu d'entraide et de soutien mutuel entre habitants"
       },
       {
-        title: "Conseil personnalisé",
-        description: "Notre équipe vous conseille sur les morceaux, les cuissons et les quantités adaptées à vos besoins.",
-        icon: "MessageCircle"
+        icon: "🎨",
+        title: "Socio-culturel",
+        description: "Des animations culturelles et créatives régulières"
       },
       {
-        title: "Commande flexible",
-        description: "Par téléphone, sur Facebook ou directement en boucherie : commandez comme vous préférez !",
-        icon: "Phone"
+        icon: "🎓",
+        title: "Éducatif",
+        description: "Apprentissage et transmission de savoirs"
+      },
+      {
+        icon: "🏡",
+        title: "Local",
+        description: "Ancré dans le territoire et au service des Thélotais"
+      },
+      {
+        icon: "💚",
+        title: "Ouvert à tous",
+        description: "Un accueil bienveillant sans distinction"
       }
     ]
   },
 
-  // Témoignages
-  testimonials: {
-    title: "Ce que disent nos clients",
-    subtitle: "Note moyenne : 4.6/5 sur 35 avis Google",
-    rating: 4.6,
-    totalReviews: 35,
-    reviews: [
+  // CE QU'ON PROPOSE
+  activities: {
+    title: "Ce qu'on y fait",
+    subtitle: "Un lieu de vie aux activités variées",
+    categories: [
       {
-        author: "Olivier A.",
-        rating: 5,
-        text: "Comment ne pas apprécier une boucherie où le personnel est à l'écoute et la viande au même prix, voir moins chère qu'en hypermarché. Une qualité au Top pour un personnel rodé.",
-        date: "Septembre 2025"
+        title: "Convivialité",
+        icon: "☕",
+        color: "from-teal-500 to-cyan-600",
+        description: "Se retrouver autour d'un verre",
+        items: [
+          "Café, thé, chocolat chaud",
+          "Boissons fraîches",
+          "Moment de détente",
+          "Discussions entre voisins",
+          "Ambiance chaleureuse"
+        ]
       },
       {
-        author: "Angélique U.",
-        rating: 5,
-        text: "Toujours de la très bonne viande et un accueil chaleureux",
-        date: "Juillet 2025"
+        title: "Jeux",
+        icon: "🎲",
+        color: "from-yellow-500 to-amber-600",
+        description: "S'amuser ensemble",
+        items: [
+          "Jeux de société",
+          "Jeux de cartes",
+          "Jeux traditionnels",
+          "Tournois amicaux",
+          "Ludothèque accessible"
+        ]
       },
       {
-        author: "Brigitte O.",
-        rating: 5,
-        text: "Une viande excellente, des bouchers à l'écoute et de très bons conseils",
-        date: "Février 2025"
+        title: "Culture",
+        icon: "🎨",
+        color: "from-rose-500 to-pink-600",
+        description: "Découvrir et créer",
+        items: [
+          "Expositions locales",
+          "Ateliers créatifs",
+          "Concerts acoustiques",
+          "Lectures publiques",
+          "Projections de films"
+        ]
       },
       {
-        author: "Baptiste I.",
-        rating: 5,
-        text: "Viande de qualité, personnel super accueillant et toujours souriant. Toujours de bons conseils, je recommande",
-        date: "Janvier 2025"
-      },
-      {
-        author: "Muriel H.",
-        rating: 5,
-        text: "Commande faite pour Noël. Viande excellente, bouchers sympathiques, je recommande, n'hésitez pas !",
-        date: "Décembre 2024"
+        title: "Solidarité",
+        icon: "🤝",
+        color: "from-purple-500 to-indigo-600",
+        description: "S'entraider au quotidien",
+        items: [
+          "Échanges de services",
+          "Partage de savoirs",
+          "Soutien aux initiatives",
+          "Lien social renforcé",
+          "Bénévolat actif"
+        ]
       }
     ]
+  },
+
+  // POURQUOI NOUS
+  whyUs: {
+    title: "Pourquoi le Bistro ?",
+    subtitle: "Un projet attendu pour redynamiser Saint-Thélo",
+    reasons: [
+      {
+        icon: "🏘️",
+        title: "Besoin identifié",
+        description: "« Il y a vraiment une attente » : le village avait besoin d'un lieu de vie"
+      },
+      {
+        icon: "💚",
+        title: "Pour tous",
+        description: "Ouvert à tous sans distinction d'âge, d'origine ou de condition"
+      },
+      {
+        icon: "🎉",
+        title: "Vie locale",
+        description: "Redynamise le centre-bourg et anime le quotidien du village"
+      },
+      {
+        icon: "🤲",
+        title: "Projet citoyen",
+        description: "Porté par une association locale de bénévoles engagés"
+      },
+      {
+        icon: "🌈",
+        title: "Ambiance unique",
+        description: "Chaleureux, coloré et accueillant comme un bistrot de village"
+      },
+      {
+        icon: "📍",
+        title: "Au cœur du village",
+        description: "Place de la Mairie, en plein centre de Saint-Thélo"
+      }
+    ]
+  },
+
+  // INFOS PRATIQUES
+  practical: {
+    title: "Informations pratiques",
+    note: "Le Bistro de la Fontaine est un lieu associatif géré par des bénévoles. Les horaires et activités peuvent évoluer.",
+    access: [
+      {
+        icon: "🚗",
+        title: "Accès",
+        info: "Place de la Mairie, Saint-Thélo • Parking à proximité"
+      },
+      {
+        icon: "♿",
+        title: "Accessibilité",
+        info: "Lieu accessible aux personnes à mobilité réduite"
+      },
+      {
+        icon: "👨‍👩‍👧‍👦",
+        title: "Public",
+        info: "Tous publics • Familles bienvenues • Intergénérationnel"
+      },
+      {
+        icon: "💶",
+        title: "Tarifs",
+        info: "Consommations à prix associatif • Activités souvent gratuites"
+      }
+    ]
+  },
+
+  // SAINT-THÉLO
+  village: {
+    title: "Saint-Thélo",
+    subtitle: "Un village de caractère en Centre Bretagne",
+    description: "Saint-Thélo est un petit village rural des Côtes-d'Armor, reconnu pour son patrimoine lié à l'histoire du lin et des « Toiles Bretagnes ». Labellisé « Commune du Patrimoine Rural de Bretagne », le village conserve un riche héritage architectural avec la Maison des Toiles, l'église Saint-Thélo et ses maisons de marchands.",
+    population: "~400 habitants (les Thélotais)",
+    heritage: [
+      "Maison des Toiles - Musée du lin",
+      "Architecture XVIIe-XVIIIe siècle",
+      "Label Patrimoine Rural de Bretagne",
+      "Église et calvaire",
+      "Bords de l'Oust"
+    ],
+    proximity: [
+      "Loudéac : 9 km",
+      "Saint-Brieuc : 32 km",
+      "Lac de Guerlédan : 15 km",
+      "Lac de Bosméléac : 18 km"
+    ]
+  },
+
+  // S'IMPLIQUER
+  getInvolved: {
+    title: "Rejoignez l'aventure !",
+    subtitle: "Le Bistro de la Fontaine est porté par des bénévoles passionnés",
+    ways: [
+      {
+        icon: "🙋",
+        title: "Devenir adhérent",
+        description: "Rejoignez l'association et participez à la vie du Bistro"
+      },
+      {
+        icon: "🤝",
+        title: "Bénévolat",
+        description: "Donnez de votre temps pour animer le lieu et organiser des événements"
+      },
+      {
+        icon: "💡",
+        title: "Proposer des activités",
+        description: "Vous avez une idée d'atelier, de jeu ou d'animation ? Partagez-la !"
+      },
+      {
+        icon: "🎁",
+        title: "Faire un don",
+        description: "Soutenez financièrement le projet et son développement"
+      }
+    ],
+    cta: "Contactez-nous pour en savoir plus"
   },
 
   // FAQ
@@ -320,70 +262,54 @@ export const siteConfig = {
     title: "Questions fréquentes",
     questions: [
       {
-        question: "Comment passer commande pour une livraison ?",
-        answer: "Contactez-nous par téléphone au 06 50 70 25 35 ou via notre page Facebook 'Vente directe de viandes en Centre Bretagne'. Commandes à passer avant dimanche soir pour livraison le samedi suivant."
+        question: "Le Bistro de la Fontaine est-il ouvert à tous ?",
+        answer: "Oui, absolument ! Le Bistro est un lieu associatif intergénérationnel ouvert à tous les habitants de Saint-Thélo et des environs, sans distinction d'âge ou d'origine."
       },
       {
-        question: "Quels sont les frais de livraison ?",
-        answer: "Les frais de transport sont de 3€ à 4€ selon votre secteur. Le paiement se fait à la livraison par chèque ou espèces."
+        question: "Faut-il être adhérent pour venir ?",
+        answer: "Non, tout le monde est bienvenu ! L'adhésion à l'association est facultative mais elle permet de soutenir le projet et de participer aux décisions collectives."
       },
       {
-        question: "Puis-je composer mon colis librement ?",
-        answer: "Oui, absolument ! Vous choisissez exactement ce que vous voulez, sans poids imposé. Vous ne payez que ce que vous commandez."
+        question: "Quels types d'activités sont proposés ?",
+        answer: "Le Bistro propose des activités de convivialité (café, discussions), des jeux de société, des ateliers culturels et créatifs, des événements solidaires et bien plus selon les initiatives des bénévoles."
       },
       {
-        question: "D'où viennent vos viandes ?",
-        answer: "Toutes nos viandes proviennent de notre élevage familial à Saint-Mayeux : porcs sur paille, bœufs charolais à l'herbe. Circuit ultra-court garanti !"
+        question: "Peut-on organiser un événement privé au Bistro ?",
+        answer: "Le Bistro est avant tout un lieu associatif ouvert à tous. Pour toute demande spécifique, contactez l'association pour en discuter."
       },
       {
-        question: "Vos animaux sont-ils nourris sans OGM ?",
-        answer: "Oui, nos porcs sont nourris avec les céréales de notre ferme, 100% sans OGM. Nos bovins sont à l'herbe avec complément de betteraves et épeautre de la ferme."
+        question: "Comment soutenir le Bistro de la Fontaine ?",
+        answer: "Vous pouvez soutenir le Bistro en devenant adhérent, en donnant de votre temps comme bénévole, en proposant des activités ou en faisant un don à l'association."
       },
       {
-        question: "Proposez-vous des volailles ?",
-        answer: "Oui, nous proposons des poulets de chair sur commande. Contactez-nous pour connaître les disponibilités."
-      },
-      {
-        question: "Faut-il réserver pour venir à la boucherie ?",
-        answer: "Non, pas besoin de réserver sauf si vous avez une grosse commande. Nous fonctionnons comme une boucherie traditionnelle."
-      },
-      {
-        question: "Quels moyens de paiement acceptez-vous ?",
-        answer: "À la boucherie : CB, chèque et espèces. Pour les livraisons : chèque et espèces uniquement (paiement à la réception)."
+        question: "Le lieu est-il accessible aux personnes à mobilité réduite ?",
+        answer: "Oui, le Bistro est situé dans un bâtiment accessible aux personnes à mobilité réduite."
       }
     ]
   },
 
-  // Call to Action final
-  finalCTA: {
-    title: "Prêt à déguster nos viandes ?",
-    subtitle: "Commandez dès maintenant ou venez nous rencontrer à la boucherie",
-    buttonText: "Appeler maintenant"
-  },
-
   // SEO
   seo: {
-    title: "Vente directe de viandes en Centre Bretagne - Tachon Jean-Christophe & Tata Aude",
-    description: "Boucherie circuit court à Trévé : porcs sur paille, bœufs charolais à l'herbe. Livraison à domicile dans le Centre Bretagne. Note 4.6/5. ☎ 06 50 70 25 35",
+    title: "Le Bistro de la Fontaine - Bistrot associatif à Saint-Thélo (22)",
+    description: "Lieu convivial et intergénérationnel au cœur de Saint-Thélo. Activités de solidarité, socio-culturelles et éducatives. Ouvert à tous depuis 2025.",
     keywords: [
-      "vente directe viande Centre Bretagne",
-      "boucherie Trévé",
-      "viande circuit court Loudéac",
-      "porc sur paille 22",
-      "bœuf charolais Côtes-d'Armor",
-      "livraison viande domicile Bretagne",
-      "Tachon Jean-Christophe",
-      "Tata Aude",
-      "viande fermier Saint-Mayeux",
-      "colis viande personnalisé"
+      "bistrot associatif Saint-Thélo",
+      "café associatif 22460",
+      "lieu de vie Saint-Thélo",
+      "association Centre Bretagne",
+      "convivialité Côtes-d'Armor",
+      "Bistro de la Fontaine",
+      "lien social village",
+      "tiers-lieu rural",
+      "café citoyen Bretagne"
     ]
   },
 
-  // Schema.org
-  schema: {
-    type: "ButcherShop",
-    additionalType: "LocalBusiness",
-    priceRange: "€€",
-    areaServed: "Centre Bretagne"
+  // THÈME
+  theme: {
+    primary: "teal", // Turquoise de l'image
+    secondary: "coral", // Corail/rose
+    accent: "amber", // Jaune doré
+    background: "sky" // Bleu clair
   }
 };
