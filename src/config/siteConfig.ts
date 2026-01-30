@@ -1,279 +1,388 @@
 export const siteConfig = {
   // Informations générales
-  businessName: "Nicolas Chapron",
-  tagline: "Peinture • Décoration • Ravalement",
-  description: "Entreprise de peinture et décoration à Loudéac depuis 2013. Expertise en peinture intérieure, extérieure, ravalement de façades et pose de revêtements.",
+  businessName: "Vente directe de viandes en Centre Bretagne",
+  shortName: "Tachon - Tata Aude",
+  tagline: "Circuit court • Élevage responsable • Viandes de qualité",
+  description: "Vente directe de viandes en circuit court : porcs sur paille, bœufs charolais à l'herbe, volailles. Boucherie à Trévé + livraison à domicile dans le Centre Bretagne.",
   
   // Coordonnées
   contact: {
-    phone: "02 96 28 98 38",
-    mobile: "07 68 63 80 22",
-    email: "nico.chapron@sfr.fr",
+    phone: "06 50 70 25 35",
+    email: "", // Pas d'email mentionné
     address: {
-      street: "Rue du Bourgeon",
-      city: "Loudéac",
-      postalCode: "22600",
-      region: "Bretagne",
-      country: "France"
+      boucherie: {
+        street: "ZA de Bellevue",
+        city: "Trévé",
+        postalCode: "22600",
+        region: "Bretagne",
+        country: "France"
+      },
+      elevage: {
+        lieuDit: "Lieu-dit Kerrouault",
+        city: "Saint-Mayeux",
+        postalCode: "22320"
+      }
     }
   },
 
   // Réseaux sociaux
   social: {
-    facebook: "",
+    facebook: "Vente directe de viandes en Centre Bretagne",
+    facebookUrl: "https://www.facebook.com/profile.php?id=100063558234567",
     instagram: "",
     linkedin: ""
   },
 
   // Horaires
   hours: {
-    message: "Du lundi au vendredi : 8h - 18h",
+    boucherie: "Mardi au vendredi : 9h - 12h30 et 14h - 18h • Samedi : 9h - 12h30",
     details: [
-      { day: "Lundi - Vendredi", hours: "8h00 - 18h00" },
-      { day: "Samedi", hours: "Sur rendez-vous" },
+      { day: "Lundi", hours: "Fermé" },
+      { day: "Mardi - Vendredi", hours: "9h - 12h30 • 14h - 18h" },
+      { day: "Samedi", hours: "9h - 12h30" },
       { day: "Dimanche", hours: "Fermé" }
     ]
   },
 
   // Hero Section
   hero: {
-    title: "Votre artisan peintre à Loudéac",
-    subtitle: "Depuis 2013, notre équipe de professionnels qualifiés réalise vos projets de peinture, décoration et ravalement avec expertise et finitions soignées.",
+    title: "Du producteur à votre assiette",
+    subtitle: "Viandes de qualité en circuit court : élevées sur notre ferme à Saint-Mayeux, transformées par nos bouchers à Trévé, livrées chez vous.",
     cta: {
-      primary: "Demander un devis gratuit",
-      secondary: "Nos prestations"
+      primary: "Appeler pour commander",
+      secondary: "Découvrir nos produits"
     },
     features: [
-      "12 ans d'expérience",
-      "Équipe qualifiée",
-      "Finitions soignées"
+      "Porcs sur paille sans OGM",
+      "Bœufs à l'herbe",
+      "Livraison à domicile"
     ]
   },
 
-  // À propos
-  about: {
-    title: "L'entreprise Nicolas Chapron",
-    subtitle: "Votre partenaire de confiance pour tous vos travaux de peinture",
-    content: [
-      "Fondée en 2013 par Nicolas Chapron, notre entreprise s'est imposée comme un acteur incontournable de la peinture et de la décoration dans la région de Loudéac.",
-      "Avec une équipe de 3 à 5 professionnels qualifiés, nous intervenons sur tous types de travaux, du simple rafraîchissement de peinture aux projets de ravalement complets.",
-      "Notre expertise dans la sélection des produits et matériaux les plus adaptés à chaque projet nous permet de garantir des résultats durables et esthétiques."
+  // Concept / Histoire
+  concept: {
+    title: "Notre histoire",
+    subtitle: "De l'élevage familial à la vente directe",
+    story: [
+      "En 2009, nous reprenons la ferme porcine familiale à Saint-Mayeux. En 2012, nous ajoutons l'élevage bovin. Après un incendie en 2014, nous décidons de nous lancer dans la vente directe pour créer du lien avec nos clients.",
+      "Depuis 2016, nous livrons nos colis de viande personnalisés partout dans le Centre Bretagne. En novembre 2022, nous ouvrons notre boucherie à Trévé avec une équipe de 4 bouchers professionnels.",
+      "Aujourd'hui, Jean-Christophe s'occupe de l'élevage et Aude (surnommée 'Tata Aude') gère la partie commerciale et les livraisons."
     ],
-    values: [
+    team: [
       {
-        title: "Expertise",
-        description: "12 ans d'expérience dans le choix des matériaux et techniques adaptés à chaque projet"
+        name: "Jean-Christophe Tachon",
+        role: "Éleveur",
+        description: "Responsable de l'élevage porcin et bovin à Saint-Mayeux"
       },
       {
-        title: "Qualité",
-        description: "Finitions propres et soignées, travail réalisé avec rigueur et professionnalisme"
+        name: "Aude Carré (Tata Aude)",
+        role: "Responsable commerciale",
+        description: "Gestion de la boucherie, des commandes et des livraisons"
       },
       {
-        title: "Écoute",
-        description: "Relation de confiance avec chaque client pour cerner au mieux vos besoins et envies"
+        name: "Équipe de bouchers",
+        role: "4 professionnels qualifiés",
+        description: "Découpe et transformation artisanale de nos viandes"
+      }
+    ]
+  },
+
+  // Notre élevage
+  elevage: {
+    title: "Notre élevage responsable",
+    subtitle: "Des animaux élevés dans le respect et la transparence",
+    practices: [
+      {
+        animal: "Porcs",
+        method: "Sur paille",
+        details: "Élevés sur paille, nourris avec les céréales de notre ferme (sans OGM). Nos cochons vivent en plein air et bénéficient d'un environnement sain et naturel."
       },
       {
-        title: "Compétitivité",
-        description: "Des prestations de qualité à des prix compétitifs, devis gratuit et personnalisé"
+        animal: "Bovins Charolais",
+        method: "À l'herbe",
+        details: "Nourris à l'herbe, complétée par des betteraves et de l'épeautre cultivés sur notre exploitation. Élevage extensif qui respecte le rythme naturel des animaux."
+      },
+      {
+        animal: "Volailles",
+        method: "Sur commande",
+        details: "Poulets de chair élevés en plein air, disponibles sur commande pour garantir fraîcheur et qualité."
       }
     ],
-    stats: [
-      { number: "12", label: "ans d'expérience" },
-      { number: "5", label: "professionnels" },
-      { number: "100%", label: "satisfaction" }
+    values: [
+      "Alimentation 100% végétale sans OGM",
+      "Élevage sur paille et en plein air",
+      "Traçabilité totale de la ferme à l'assiette",
+      "Respect du bien-être animal",
+      "Circuit court : 0 intermédiaire"
     ]
+  },
+
+  // Produits avec tarifs
+  products: {
+    title: "Nos produits",
+    subtitle: "Tarifs au kg • Composition libre de vos colis",
+    
+    porc: {
+      category: "Porc",
+      items: [
+        { name: "Saucisse", price: "8€50/kg" },
+        { name: "Brochettes", price: "15€/kg" },
+        { name: "Saucisse chorizo", price: "10€50/kg" },
+        { name: "Saucisse provençale", price: "10€50/kg" },
+        { name: "Saucisse oignons", price: "10€50/kg" },
+        { name: "Chair à saucisse", price: "7€50/kg" },
+        { name: "Chair à provençale", price: "9€50/kg" },
+        { name: "Chair à chorizo", price: "9€50/kg" },
+        { name: "Côte de porc", price: "6€50/kg" },
+        { name: "Rôti", price: "7€50/kg" },
+        { name: "Filet mignon (selon dispo)", price: "13€/kg" },
+        { name: "Jarret", price: "5€50/kg" },
+        { name: "Tranche de lard", price: "7€50/kg" },
+        { name: "Chipo", price: "11€50/kg" },
+        { name: "Rillettes", price: "18€/kg" },
+        { name: "Pâté de tête", price: "12€95/kg" },
+        { name: "Pâté", price: "11€/kg" },
+        { name: "Pâté de chair", price: "11€/kg" },
+        { name: "Escalope", price: "9€/kg" },
+        { name: "Palette (pièce 2kg env)", price: "6€/kg" },
+        { name: "Sauté de porc", price: "7€/kg" },
+        { name: "Rognon (selon dispo)", price: "3€/kg" },
+        { name: "Pieds", price: "2€50/kg" },
+        { name: "Ribs (selon dispo)", price: "6€/kg" },
+        { name: "Tête", price: "3€/kg" },
+        { name: "Rouelle", price: "6€/kg" },
+        { name: "Foie", price: "3€50/kg" },
+        { name: "Gorge", price: "3€50/kg" },
+        { name: "Paupiettes de porc", price: "12€/kg" },
+        { name: "Jambon nat à cuire", price: "6€/kg (env. 10kg)" }
+      ]
+    },
+
+    boeuf: {
+      category: "Bœuf Charolais",
+      items: [
+        { name: "Rosbeef", price: "19€/kg" },
+        { name: "Beefsteak", price: "19€/kg" },
+        { name: "Merguez", price: "11€50/kg" },
+        { name: "Faux filet", price: "22€/kg" },
+        { name: "Bourguignon", price: "11€/kg" },
+        { name: "Pièce à fondue", price: "20€/kg" },
+        { name: "Steack haché", price: "13€/kg" },
+        { name: "Viande hachée", price: "13€/kg" },
+        { name: "Côtes", price: "22€/kg" },
+        { name: "Entrecôte", price: "23€/kg" },
+        { name: "Plat de côtes", price: "6€/kg" },
+        { name: "Filet", price: "35€/kg" },
+        { name: "Bavette aloyau", price: "21€/kg" },
+        { name: "Paleron", price: "12€/kg" },
+        { name: "Poire", price: "20€/kg" },
+        { name: "Onglet", price: "20€/kg" },
+        { name: "Araignée", price: "20€/kg" },
+        { name: "Surprise", price: "22€/kg" },
+        { name: "Basse côtes", price: "13€/kg" },
+        { name: "Jarret", price: "9€/kg" },
+        { name: "Rumsteck", price: "22€/kg" },
+        { name: "Foie", price: "8€/kg" },
+        { name: "Rognons", price: "8€/kg" },
+        { name: "Langue", price: "13€/kg" },
+        { name: "Hampe", price: "20€/kg" },
+        { name: "Tournedos", price: "25€/kg" },
+        { name: "Hachis parmentier barquette 450gr", price: "6€50/barquette" }
+      ]
+    },
+
+    volaille: {
+      category: "Volailles (sur commande)",
+      items: [
+        { name: "Poulet de chair", price: "Sur commande" }
+      ]
+    },
+
+    note: "Tous les prix peuvent varier selon disponibilités. Composition libre de votre colis : pas de poids imposé !"
+  },
+
+  // Comment ça marche
+  howItWorks: {
+    title: "Comment ça marche ?",
+    subtitle: "2 façons de profiter de nos viandes de qualité",
+    
+    options: [
+      {
+        title: "À la boucherie",
+        icon: "Store",
+        steps: [
+          "Venez nous rendre visite à Trévé",
+          "Choisissez vos produits avec nos bouchers",
+          "Repartez avec votre viande fraîche",
+          "Paiement : CB, chèque ou espèces"
+        ],
+        info: "Pas besoin de réserver, sauf pour les grosses commandes"
+      },
+      {
+        title: "Livraison à domicile",
+        icon: "Truck",
+        steps: [
+          "Composez votre colis (poids libre)",
+          "Commandez avant dimanche soir",
+          "Recevez votre livraison le samedi suivant",
+          "Paiement à la livraison : chèque ou espèces"
+        ],
+        info: "Frais de transport : 3€ à 4€ selon secteur"
+      }
+    ],
+
+    livraison: {
+      title: "Nos secteurs de livraison",
+      description: "Livraisons le samedi dans tout le Centre Bretagne",
+      secteurs: [
+        "Loudéac et communes proches",
+        "Pontivy et environs",
+        "Mûr-de-Bretagne",
+        "Rostrenen",
+        "Merdrignac",
+        "Saint-Mayeux",
+        "La Chèze",
+        "Plémet"
+      ],
+      note: "Calendrier des tournées disponible sur notre page Facebook"
+    }
   },
 
   // Services
   services: {
-    title: "Nos prestations",
-    subtitle: "Une gamme complète de services pour tous vos projets",
+    title: "Nos services",
     list: [
       {
-        name: "Peinture intérieure",
-        description: "Murs, plafonds, boiseries : nous donnons vie à votre intérieur avec des finitions impeccables. Du simple rafraîchissement à la transformation complète.",
-        features: [
-          "Préparation des surfaces",
-          "Peinture murs et plafonds",
-          "Peinture boiseries",
-          "Finitions décoratives"
-        ],
-        icon: "PaintBucket"
+        title: "Colis personnalisés",
+        description: "Composez votre colis selon vos envies : pas de poids imposé, vous choisissez exactement ce que vous voulez.",
+        icon: "Package"
       },
       {
-        name: "Peinture extérieure",
-        description: "Protection et esthétique de vos façades, volets et menuiseries extérieures avec des produits adaptés aux conditions climatiques bretonnes.",
-        features: [
-          "Peinture de façades",
-          "Volets et menuiseries",
-          "Traitement anti-humidité",
-          "Peintures résistantes"
-        ],
-        icon: "Home"
-      },
-      {
-        name: "Ravalement de façades",
-        description: "Rénovation complète de vos façades : nettoyage, réparation, enduit et finitions pour redonner tout son éclat à votre bâtiment.",
-        features: [
-          "Nettoyage de façade",
-          "Réparation des fissures",
-          "Application d'enduits",
-          "Protection longue durée"
-        ],
-        icon: "Building2"
-      },
-      {
-        name: "Décoration & revêtements muraux",
-        description: "Papiers peints, toiles de verre, enduits décoratifs : nous vous conseillons et réalisons vos projets de décoration intérieure.",
-        features: [
-          "Pose de papiers peints",
-          "Toiles de verre",
-          "Enduits décoratifs",
-          "Conseil en décoration"
-        ],
-        icon: "Palette"
-      },
-      {
-        name: "Revêtements de sols",
-        description: "Pose de parquets, sols vinyles et autres revêtements pour compléter harmonieusement vos projets de rénovation.",
-        features: [
-          "Pose de parquet",
-          "Sols vinyles",
-          "Préparation des supports",
-          "Finitions soignées"
-        ],
-        icon: "Square"
-      }
-    ]
-  },
-
-  // Pourquoi nous choisir
-  whyChooseUs: {
-    title: "Pourquoi choisir Nicolas Chapron ?",
-    subtitle: "Des atouts qui font la différence",
-    reasons: [
-      {
-        title: "Expertise des matériaux",
-        description: "Notre connaissance approfondie des produits et matériaux nous permet de vous conseiller et de sélectionner les solutions les plus adaptées à votre projet et à votre budget.",
+        title: "Découpe professionnelle",
+        description: "4 bouchers qualifiés assurent la découpe et la transformation de nos viandes dans les règles de l'art.",
         icon: "Award"
       },
       {
-        title: "Finitions irréprochables",
-        description: "Nous mettons un point d'honneur à la qualité de nos finitions. Chaque chantier est réalisé avec soin, propreté et précision pour un résultat impeccable.",
-        icon: "CheckCircle"
+        title: "Conseil personnalisé",
+        description: "Notre équipe vous conseille sur les morceaux, les cuissons et les quantités adaptées à vos besoins.",
+        icon: "MessageCircle"
       },
       {
-        title: "Relation de confiance",
-        description: "Nous prenons le temps d'écouter vos besoins et vos envies pour proposer des solutions sur-mesure. Votre satisfaction est notre priorité.",
-        icon: "Users"
-      },
-      {
-        title: "Équipe qualifiée",
-        description: "Notre équipe de 3 à 5 professionnels expérimentés intervient sur tous types de travaux, des plus simples aux plus techniques.",
-        icon: "Wrench"
-      },
-      {
-        title: "Proximité locale",
-        description: "Implantés à Loudéac depuis 2013, nous connaissons parfaitement la région et intervenons rapidement dans le Centre Bretagne.",
-        icon: "MapPin"
-      },
-      {
-        title: "Prix compétitifs",
-        description: "Nous proposons des tarifs justes et compétitifs. Devis gratuit et détaillé pour la transparence totale sur votre projet.",
-        icon: "Euro"
+        title: "Commande flexible",
+        description: "Par téléphone, sur Facebook ou directement en boucherie : commandez comme vous préférez !",
+        icon: "Phone"
       }
     ]
   },
 
-  // Zone d'intervention
-  serviceArea: {
-    title: "Zone d'intervention",
-    description: "Nous intervenons à Loudéac et dans tout le Centre Bretagne",
-    cities: [
-      "Loudéac",
-      "Pontivy",
-      "Rostrenen",
-      "Mûr-de-Bretagne",
-      "La Chèze",
-      "Saint-Barnabé",
-      "Trévé",
-      "Plémet",
-      "Merdrignac",
-      "Et communes environnantes"
-    ],
-    radius: "Déplacements possibles dans un rayon de 30 km autour de Loudéac"
+  // Témoignages
+  testimonials: {
+    title: "Ce que disent nos clients",
+    subtitle: "Note moyenne : 4.6/5 sur 35 avis Google",
+    rating: 4.6,
+    totalReviews: 35,
+    reviews: [
+      {
+        author: "Olivier A.",
+        rating: 5,
+        text: "Comment ne pas apprécier une boucherie où le personnel est à l'écoute et la viande au même prix, voir moins chère qu'en hypermarché. Une qualité au Top pour un personnel rodé.",
+        date: "Septembre 2025"
+      },
+      {
+        author: "Angélique U.",
+        rating: 5,
+        text: "Toujours de la très bonne viande et un accueil chaleureux",
+        date: "Juillet 2025"
+      },
+      {
+        author: "Brigitte O.",
+        rating: 5,
+        text: "Une viande excellente, des bouchers à l'écoute et de très bons conseils",
+        date: "Février 2025"
+      },
+      {
+        author: "Baptiste I.",
+        rating: 5,
+        text: "Viande de qualité, personnel super accueillant et toujours souriant. Toujours de bons conseils, je recommande",
+        date: "Janvier 2025"
+      },
+      {
+        author: "Muriel H.",
+        rating: 5,
+        text: "Commande faite pour Noël. Viande excellente, bouchers sympathiques, je recommande, n'hésitez pas !",
+        date: "Décembre 2024"
+      }
+    ]
   },
 
   // FAQ
   faq: {
     title: "Questions fréquentes",
-    subtitle: "Tout ce que vous devez savoir",
     questions: [
       {
-        question: "Proposez-vous des devis gratuits ?",
-        answer: "Oui, nous établissons des devis gratuits et détaillés pour tous vos projets. Contactez-nous par téléphone ou par email pour convenir d'un rendez-vous."
+        question: "Comment passer commande pour une livraison ?",
+        answer: "Contactez-nous par téléphone au 06 50 70 25 35 ou via notre page Facebook 'Vente directe de viandes en Centre Bretagne'. Commandes à passer avant dimanche soir pour livraison le samedi suivant."
       },
       {
-        question: "Quels sont vos délais d'intervention ?",
-        answer: "Nos délais varient selon l'ampleur du projet et notre planning. Nous nous efforçons d'intervenir dans les meilleurs délais et vous proposons un planning précis lors de l'établissement du devis."
+        question: "Quels sont les frais de livraison ?",
+        answer: "Les frais de transport sont de 3€ à 4€ selon votre secteur. Le paiement se fait à la livraison par chèque ou espèces."
       },
       {
-        question: "Quels types de peinture utilisez-vous ?",
-        answer: "Nous sélectionnons les peintures et produits les plus adaptés à votre projet : peintures acryliques, glycéro, naturelles, anti-humidité, etc. Nous privilégions des marques professionnelles reconnues pour leur qualité et leur durabilité."
+        question: "Puis-je composer mon colis librement ?",
+        answer: "Oui, absolument ! Vous choisissez exactement ce que vous voulez, sans poids imposé. Vous ne payez que ce que vous commandez."
       },
       {
-        question: "Proposez-vous des garanties sur vos travaux ?",
-        answer: "Oui, nos travaux sont garantis. En tant que SARL établie depuis 2013, nous sommes couverts par une assurance décennale et responsabilité civile professionnelle."
+        question: "D'où viennent vos viandes ?",
+        answer: "Toutes nos viandes proviennent de notre élevage familial à Saint-Mayeux : porcs sur paille, bœufs charolais à l'herbe. Circuit ultra-court garanti !"
       },
       {
-        question: "Intervenez-vous chez les particuliers et les professionnels ?",
-        answer: "Absolument ! Nous réalisons des travaux pour les particuliers (maisons, appartements) comme pour les professionnels (locaux commerciaux, bureaux, bâtiments industriels)."
+        question: "Vos animaux sont-ils nourris sans OGM ?",
+        answer: "Oui, nos porcs sont nourris avec les céréales de notre ferme, 100% sans OGM. Nos bovins sont à l'herbe avec complément de betteraves et épeautre de la ferme."
       },
       {
-        question: "Comment se déroule le chantier ?",
-        answer: "Nous préparons soigneusement les surfaces, protégeons vos meubles et sols, réalisons les travaux selon le planning établi, et nettoyons le chantier chaque soir. Propreté et respect de votre lieu de vie sont essentiels pour nous."
+        question: "Proposez-vous des volailles ?",
+        answer: "Oui, nous proposons des poulets de chair sur commande. Contactez-nous pour connaître les disponibilités."
       },
       {
-        question: "Puis-je vous contacter en dehors des horaires d'ouverture ?",
-        answer: "Vous pouvez nous laisser un message sur notre répondeur ou nous envoyer un email à tout moment. Nous vous rappellerons dès que possible, généralement sous 24h."
+        question: "Faut-il réserver pour venir à la boucherie ?",
+        answer: "Non, pas besoin de réserver sauf si vous avez une grosse commande. Nous fonctionnons comme une boucherie traditionnelle."
       },
       {
-        question: "Travaillez-vous toute l'année ?",
-        answer: "Oui, nous intervenons toute l'année. Pour les travaux extérieurs, nous adaptons notre planning selon les conditions météorologiques pour garantir un résultat optimal."
+        question: "Quels moyens de paiement acceptez-vous ?",
+        answer: "À la boucherie : CB, chèque et espèces. Pour les livraisons : chèque et espèces uniquement (paiement à la réception)."
       }
     ]
   },
 
   // Call to Action final
   finalCTA: {
-    title: "Un projet de peinture ou de décoration ?",
-    subtitle: "Contactez-nous pour un devis gratuit et personnalisé",
-    buttonText: "Demander un devis"
+    title: "Prêt à déguster nos viandes ?",
+    subtitle: "Commandez dès maintenant ou venez nous rencontrer à la boucherie",
+    buttonText: "Appeler maintenant"
   },
 
   // SEO
   seo: {
-    title: "Nicolas Chapron - Peinture Décoration Ravalement à Loudéac (22)",
-    description: "Entreprise de peinture et décoration à Loudéac depuis 2013. Peinture intérieure et extérieure, ravalement de façades, pose de revêtements. Devis gratuit. ☎ 02 96 28 98 38",
+    title: "Vente directe de viandes en Centre Bretagne - Tachon Jean-Christophe & Tata Aude",
+    description: "Boucherie circuit court à Trévé : porcs sur paille, bœufs charolais à l'herbe. Livraison à domicile dans le Centre Bretagne. Note 4.6/5. ☎ 06 50 70 25 35",
     keywords: [
-      "peintre Loudéac",
-      "peinture Loudéac",
-      "décoration Loudéac",
-      "ravalement façade Loudéac",
-      "entreprise peinture 22600",
-      "artisan peintre Côtes-d'Armor",
-      "peinture intérieure Loudéac",
-      "peinture extérieure Loudéac",
-      "revêtements muraux Loudéac",
-      "Nicolas Chapron",
-      "peinture Centre Bretagne"
+      "vente directe viande Centre Bretagne",
+      "boucherie Trévé",
+      "viande circuit court Loudéac",
+      "porc sur paille 22",
+      "bœuf charolais Côtes-d'Armor",
+      "livraison viande domicile Bretagne",
+      "Tachon Jean-Christophe",
+      "Tata Aude",
+      "viande fermier Saint-Mayeux",
+      "colis viande personnalisé"
     ]
   },
 
   // Schema.org
   schema: {
-    type: "LocalBusiness",
-    additionalType: "ProfessionalService",
+    type: "ButcherShop",
+    additionalType: "LocalBusiness",
     priceRange: "€€",
     areaServed: "Centre Bretagne"
   }
