@@ -1,33 +1,36 @@
 export const siteConfig = {
   // IDENTITÉ
-  name: "Laurent Coiffure",
-  shortName: "Laurent Coiffure",
-  tagline: "Coiffeur barbier pour hommes à Pontivy",
-  slogan: "35 ans d'expérience au service de votre style",
-  owner: "Laurent Edy",
-  since: "2026",
-  experienceYears: 35,
-  previousSalon: "Le Sans rendez-vous",
+  name: "L'Atelier de l'Homme",
+  shortName: "L'Atelier de l'Homme",
+  tagline: "Barbier, Tattoo & Concept Store à Pontivy",
+  slogan: "Plus qu'un barber shop, une vraie expérience masculine",
+  founder: "Anaïs Carroaille",
+  since: "2025",
+  opening: "22 juillet 2025",
+  inauguration: "6 septembre 2025",
   
   // HERO
   hero: {
-    title: "Laurent Coiffure",
-    subtitle: "Coiffeur barbier homme • Sur rendez-vous",
-    description: "Après 35 ans d'expérience, Laurent Edy vous accueille dans son nouveau salon exclusivement masculin. Coupe, barbe, rasage traditionnel dans une ambiance cosy et chaleureuse.",
+    title: "L'Atelier de l'Homme",
+    subtitle: "Barbier • Tattoo • Soins • Lifestyle",
+    description: "Le premier concept store 100% masculin de Pontivy. Barber shop, tatouage, soins esthétiques et boutique lifestyle dans un espace moderne et chaleureux. Sans pression, ni jugement.",
     badges: [
-      "35 ans d'expérience",
-      "Sur rendez-vous",
-      "Cadre chaleureux"
+      "Barber Shop",
+      "Tatouage",
+      "Soins Visage",
+      "Boutique Lifestyle"
     ]
   },
 
   // ADRESSE & CONTACT
   address: {
-    street: "19 rue de Rivoli",
+    street: "63 rue Albert de Mun",
     city: "Pontivy",
     postalCode: "56300",
     region: "Bretagne",
     department: "Morbihan",
+    zone: "Zone commerciale",
+    parking: "En face d'Intermarché • Parking gratuit",
     coordinates: {
       lat: 48.0663,
       lng: -2.9658
@@ -35,215 +38,262 @@ export const siteConfig = {
   },
 
   contact: {
-    phone: "06 09 05 83 58",
-    planity: "https://www.planity.com/laurent-coiffure-homme-56300-pontivy",
+    phone: "02 59 16 35 20",
+    planity: "https://www.planity.com/latelier-de-lhomme-56300-pontivy",
+    instagram: "@latelierdelhomme_pontivy",
     email: "", // À confirmer
-    facebook: "",
-    instagram: ""
+    facebook: ""
   },
 
   // HORAIRES
   hours: {
     schedule: [
       { day: "Lundi", hours: "Fermé", closed: true },
-      { day: "Mardi", hours: "9h - 12h • 14h - 19h", closed: false },
-      { day: "Mercredi", hours: "9h - 12h • 14h - 19h", closed: false },
-      { day: "Jeudi", hours: "9h - 12h • 14h - 19h", closed: false },
-      { day: "Vendredi", hours: "9h - 12h • 14h - 19h", closed: false },
-      { day: "Samedi", hours: "Fermé", closed: true },
+      { day: "Mardi", hours: "9h30 - 19h", closed: false },
+      { day: "Mercredi", hours: "9h30 - 19h", closed: false },
+      { day: "Jeudi", hours: "9h30 - 19h", closed: false },
+      { day: "Vendredi", hours: "9h30 - 19h", closed: false },
+      { day: "Samedi", hours: "9h - 18h", closed: false },
       { day: "Dimanche", hours: "Fermé", closed: true }
     ],
-    note: "Sur rendez-vous uniquement",
-    bookingRequired: true
+    note: "Avec ou sans rendez-vous",
+    bookingRecommended: true
   },
 
-  // LAURENT EDY
-  owner: {
-    name: "Laurent Edy",
-    role: "Coiffeur barbier",
-    experience: "35 ans d'expérience",
-    history: "34 ans au Sans rendez-vous",
-    diplomas: "Diplômé coiffeur avec formation rasage traditionnel",
-    philosophy: "Après 35 ans de métier, je continue de coiffer à Pontivy, mais dans un cadre différent qui me permet de mieux gérer mon temps."
+  // ANAÏS CARROAILLE
+  founder: {
+    name: "Anaïs Carroaille",
+    age: 34,
+    role: "Fondatrice & Gérante",
+    vision: "Créer un lieu où les hommes se sentent bien, sans pression, ni jugement",
+    background: "Ancienne gérante d'une boutique de prêt-à-porter pour hommes à Nantes",
+    philosophy: "Ce n'est pas un service à la chaîne. Ici, chaque client est accueilli, écouté, chouchouté.",
+    story: "Cela faisait plusieurs années que l'idée me trottait dans la tête. Pontivy est une ville centrale, jeune, avec encore peu d'offres pour les hommes. J'ai senti qu'il y avait une place à prendre."
   },
 
-  // HISTOIRE
-  story: {
-    title: "Une nouvelle aventure",
-    subtitle: "Continuité et évolution d'une passion",
-    paragraphs: [
-      "Après trente-cinq ans de métier, Laurent Edy continue de coiffer à Pontivy, mais dans un cadre différent.",
-      "Créateur du salon Le Sans rendez-vous (fondé par sa mère il y a 51 ans), Laurent a géré cet établissement pendant 34 ans, en faisant une véritable institution pontivyenne.",
-      "Début 2026, Laurent a vendu Le Sans rendez-vous à Jean-Michel, son employé depuis quinze ans, pour ouvrir juste à côté Laurent Coiffure, un salon exclusivement masculin.",
-      "Ce nouveau chapitre permet à Laurent de travailler sur rendez-vous et de mieux gérer son temps, tout en continuant à exercer sa passion avec le même professionnalisme."
-    ],
-    legacy: {
-      title: "Le Sans rendez-vous",
-      text: "Une institution pontivyenne depuis 51 ans, désormais reprise par Jean-Michel au 17 bis rue de Rivoli.",
-      years: "1975-2026 (famille Edy)"
-    }
-  },
-
-  // SERVICES
-  services: {
-    title: "Mes prestations",
-    subtitle: "Coiffure et barbier pour hommes",
-    description: "Un coiffeur pour hommes est forcément barbier. Quand j'ai passé mon diplôme, on apprenait aussi le rasage traditionnel.",
-    categories: [
+  // LE CONCEPT
+  concept: {
+    title: "Un concept store unique",
+    subtitle: "4 espaces en 1 pour une expérience complète",
+    description: "Plus qu'un simple barber shop, L'Atelier de l'Homme est un lieu de vie entièrement pensé pour les hommes. Un espace où soin, style et lifestyle se rencontrent.",
+    mission: "Combler un manque et briser les carcans : offrir aux hommes un lieu où prendre soin d'eux sans se soucier des regards extérieurs.",
+    spaces: [
       {
-        title: "Coupe homme",
         icon: "✂️",
-        color: "from-slate-600 to-gray-700",
-        items: [
-          "Coupe classique",
-          "Coupe moderne",
-          "Dégradé",
-          "Coupe aux ciseaux",
-          "Coupe à la tondeuse",
-          "Coupe au rasoir"
-        ]
+        title: "Barber Shop",
+        description: "Le cœur battant du lieu",
+        color: "from-slate-600 to-gray-700"
       },
       {
-        title: "Barbe & Rasage",
-        icon: "🪒",
-        color: "from-amber-600 to-orange-700",
-        items: [
-          "Taille de barbe",
-          "Rasage traditionnel",
-          "Contours précis",
-          "Soins de barbe",
-          "Conseils d'entretien"
-        ]
+        icon: "🎨",
+        title: "Espace Tatouage",
+        description: "Créations personnalisées",
+        color: "from-orange-600 to-red-700"
       },
       {
-        title: "Prestations complémentaires",
-        icon: "⭐",
-        color: "from-emerald-600 to-teal-700",
-        items: [
-          "Coupe + barbe",
-          "Shampooing",
-          "Soins capillaires",
-          "Conseils personnalisés"
+        icon: "✨",
+        title: "Soins Esthétiques",
+        description: "Visage, épilation, barbe",
+        color: "from-emerald-600 to-teal-700"
+      },
+      {
+        icon: "👔",
+        title: "Concept Store",
+        description: "Vêtements, accessoires, soins",
+        color: "from-amber-600 to-orange-700"
+      }
+    ]
+  },
+
+  // SERVICES DÉTAILLÉS
+  services: {
+    barber: {
+      title: "Barber Shop",
+      subtitle: "Coupe, barbe, coloration",
+      prestations: [
+        { name: "Coupe + Coiffage", price: "23€", duration: "30min", note: "Shampooing offert" },
+        { name: "Coupe -21 ans", price: "20€", duration: "30min" },
+        { name: "Coupe -12 ans", price: "15€", duration: "30min" },
+        { name: "Barbe classique", price: "15€", duration: "15min", note: "Taille et traçage tondeuse" },
+        { name: "Barbe à l'ancienne", price: "27€", duration: "30min", note: "Rasoir, serviette chaude, soin" },
+        { name: "Coupe + Barbe classique", price: "35€", duration: "45min" },
+        { name: "Coupe + Barbe à l'ancienne", price: "45€", duration: "1h" },
+        { name: "Coloration barbe", price: "15€", duration: "30min" },
+        { name: "Rasage tête complète", price: "15€", duration: "15min" },
+        { name: "Coupe transformation", price: "45€", duration: "1h" }
+      ],
+      techniques: [
+        "Décoloration (35€+)",
+        "Mèches (sur devis)",
+        "Couleur (25€)",
+        "Permanente bouclés (65€+)",
+        "Dessin (5€+)"
+      ],
+      fidelity: {
+        title: "Programme fidélité",
+        description: "Tarifs préférentiels sous 15 jours",
+        offers: [
+          "Coupe entretien : 20€",
+          "Coupe + Barbe entretien : 30€"
         ]
       }
-    ],
-    note: "La mode des barber shops est arrivée plus tard, des États-Unis. Mais ici, c'est le savoir-faire traditionnel français."
+    },
+    tattoo: {
+      title: "Tatouage",
+      subtitle: "Créations personnalisées sur devis",
+      artist: "theworkinkclass",
+      booking: "Prise de RDV par téléphone au 02 59 16 35 20",
+      description: "Espace tatouage avec un artiste talentueux pour vos projets personnalisés."
+    },
+    soins: {
+      title: "Soins Esthétiques",
+      subtitle: "Visage & épilation",
+      prestations: [
+        { name: "Soin complet du visage", price: "27€", duration: "30min", note: "Nettoyage, serviette chaude, gommage, masque, crème" },
+        { name: "Épilation sourcils", price: "15€", duration: "15min", note: "Cire + pince" },
+        { name: "Épilation zones", price: "8€", duration: "15min", note: "Pommettes, oreilles, nez" }
+      ]
+    },
+    boutique: {
+      title: "Concept Store",
+      subtitle: "Mode & lifestyle masculin",
+      products: [
+        {
+          category: "Vêtements",
+          items: ["T-shirts", "Pulls", "Sweats", "Pantalons"]
+        },
+        {
+          category: "Accessoires",
+          items: ["Bijoux", "Lunettes de soleil", "Sacs", "Cuir", "Argent", "Pierre"]
+        },
+        {
+          category: "Soins DEPOT®",
+          items: ["Produits professionnels haute gamme", "Gamme complète entretien masculin"]
+        },
+        {
+          category: "Lifestyle",
+          items: ["Bombes d'énergie", "Coffrets cadeaux", "Idées cadeaux"]
+        }
+      ],
+      brand: {
+        name: "DEPOT®",
+        description: "Marque de référence professionnelle italienne pour l'entretien masculin"
+      }
+    }
   },
 
   // L'AMBIANCE
   atmosphere: {
-    title: "L'ambiance du salon",
-    subtitle: "Cadre cosy et chaleureux",
-    description: "Laurent Coiffure, c'est un espace pensé pour le bien-être des hommes dans une ambiance décontractée.",
+    title: "L'ambiance",
+    subtitle: "Un espace moderne et chaleureux",
+    description: "Chaque détail a été pensé pour votre confort. Loin des salons classiques, vivez une vraie expérience où soin, style et esprit lifestyle se rencontrent.",
     features: [
       {
-        icon: "🪵",
-        title: "Déco bois",
-        description: "Matériaux nobles et chaleureux"
-      },
-      {
-        icon: "🔩",
-        title: "Touches métal",
-        description: "Esprit atelier authentique"
+        icon: "🏛️",
+        title: "Espace moderne",
+        description: "Design contemporain et épuré"
       },
       {
         icon: "🛋️",
         title: "Ambiance cosy",
-        description: "Confort et détente assurés"
+        description: "Chaleureux et accueillant"
       },
       {
         icon: "🤝",
-        title: "Accueil chaleureux",
-        description: "Écoute et professionnalisme"
+        title: "Sans jugement",
+        description: "Un lieu où se sentir à l'aise"
       },
       {
-        icon: "👤",
-        title: "Service personnalisé",
-        description: "Laurent vous reçoit seul, à votre rythme"
+        icon: "☕",
+        title: "Pour flâner",
+        description: "Discutez, détendez-vous"
       },
       {
-        icon: "⏰",
-        title: "Sur rendez-vous",
-        description: "Pas d'attente, du temps pour vous"
+        icon: "🎮",
+        title: "Espace kids",
+        description: "Console et jouets pour patienter"
+      },
+      {
+        icon: "🅿️",
+        title: "Parking gratuit",
+        description: "Stationnement devant la boutique"
       }
-    ]
+    ],
+    team: {
+      title: "L'équipe",
+      members: ["Marine", "Calvin", "Nolann"],
+      description: "Une équipe passionnée et à votre écoute"
+    }
   },
 
-  // POURQUOI LAURENT COIFFURE
+  // POURQUOI NOUS
   whyUs: {
-    title: "Pourquoi choisir Laurent Coiffure ?",
+    title: "Pourquoi L'Atelier de l'Homme ?",
     reasons: [
       {
-        icon: "⭐",
-        title: "35 ans d'expérience",
-        description: "Un savoir-faire éprouvé et reconnu à Pontivy"
+        icon: "🎯",
+        title: "Concept unique",
+        description: "Le 1er concept store 100% masculin de Pontivy"
       },
       {
-        icon: "👔",
-        title: "Exclusif hommes",
-        description: "Salon spécialisé dans la coiffure masculine"
+        icon: "✂️",
+        title: "4 en 1",
+        description: "Barber, tattoo, soins et boutique lifestyle"
       },
       {
-        icon: "🪒",
-        title: "Coiffeur & barbier",
-        description: "Maîtrise du rasage traditionnel"
+        icon: "💎",
+        title: "Produits DEPOT®",
+        description: "Gamme professionnelle haute gamme"
       },
       {
-        icon: "📅",
-        title: "Sur rendez-vous",
-        description: "Service personnalisé sans attente"
+        icon: "👥",
+        title: "Équipe passionnée",
+        description: "Accueil chaleureux, écoute, expertise"
       },
       {
-        icon: "🏠",
-        title: "Cadre chaleureux",
-        description: "Déco bois et métal, ambiance cosy"
+        icon: "🏆",
+        title: "5/5 sur 95 avis",
+        description: "Excellence reconnue par nos clients"
       },
       {
-        icon: "📍",
-        title: "Cœur de Pontivy",
-        description: "Rue de Rivoli, centre-ville"
+        icon: "🅿️",
+        title: "Parking gratuit",
+        description: "Zone commerciale, face Intermarché"
       }
     ]
   },
 
-  // DIFFÉRENCE AVEC LE SANS RDV
-  transition: {
-    title: "Une nouvelle façon de travailler",
-    subtitle: "Du sans rendez-vous au sur rendez-vous",
-    before: {
-      title: "Le Sans rendez-vous",
-      description: "34 ans d'accueil en flux continu",
-      address: "17 bis rue de Rivoli",
-      status: "Repris par Jean-Michel"
-    },
-    after: {
-      title: "Laurent Coiffure",
-      description: "Un salon sur rendez-vous pour mieux gérer mon temps",
-      address: "19 rue de Rivoli (juste à côté)",
-      status: "Ouvert début 2026"
-    },
-    quote: "Je voulais mieux gérer mon temps désormais, tout en continuant à exercer ma passion."
+  // CLIENTÈLE
+  clientele: {
+    title: "Pour qui ?",
+    subtitle: "Tous les hommes, tous les âges",
+    description: "De 7 à 77 ans, tous les styles, tous les milieux. Beaucoup d'hommes nous disent qu'ils attendaient un lieu comme ça.",
+    women: {
+      title: "Les femmes aussi !",
+      description: "Pas mal de femmes viennent acheter des soins ou des coffrets pour leur conjoint, leur père ou un ami."
+    }
   },
 
   // PONTIVY
   city: {
     title: "Pontivy",
-    subtitle: "Ville d'Art et d'Histoire en Centre Bretagne",
-    description: "Pontivy est une ville de ~15 000 habitants située au cœur de la Bretagne. Riche de son double héritage médiéval (Château des Rohan) et impérial (Napoléonville), elle bénéficie du label Pays d'Art et d'Histoire.",
-    population: "~14 640 habitants",
-    heritage: [
-      "Château des Rohan (XVe siècle)",
-      "Quartier médiéval avec maisons à colombages",
-      "Napoléonville - quartier impérial",
-      "Canal de Nantes à Brest",
-      "Label Pays d'Art et d'Histoire"
-    ],
-    proximity: [
-      "Vannes : 48 km",
-      "Lorient : 46 km",
-      "Saint-Brieuc : 51 km",
-      "Loudéac : 20 km"
-    ]
+    subtitle: "Ville centrale et dynamique du Centre Bretagne",
+    description: "Pontivy est une ville centrale, jeune et dynamique. Avec L'Atelier de l'Homme, nous comblons un manque dans l'offre masculine de la ville.",
+    quote: "Pontivy est une ville centrale, jeune, mais avec encore peu d'offres pour les hommes. J'ai senti qu'il y avait une place à prendre.",
+    population: "~15 000 habitants"
+  },
+
+  // SUCCÈS
+  success: {
+    title: "Un succès immédiat",
+    opening: "Ouvert le 22 juillet 2025",
+    inauguration: "Inauguré le 6 septembre 2025",
+    firstWeeks: "Après une première semaine timide, les trois semaines suivantes ont été incroyables.",
+    clientele: "Une large clientèle d'hommes de tous âges et de tous milieux",
+    reviews: {
+      planity: "5/5 sur 95 avis",
+      google: "5/5 sur 8 avis"
+    }
   },
 
   // FAQ
@@ -252,58 +302,71 @@ export const siteConfig = {
     questions: [
       {
         question: "Faut-il prendre rendez-vous ?",
-        answer: "Oui, Laurent Coiffure fonctionne exclusivement sur rendez-vous. Vous pouvez réserver par téléphone au 06 09 05 83 58 ou en ligne sur Planity."
+        answer: "Nous accueillons avec ou sans rendez-vous. Toutefois, pour garantir votre créneau et éviter l'attente, nous vous recommandons de réserver sur Planity ou par téléphone au 02 59 16 35 20."
       },
       {
         question: "Quels sont les horaires d'ouverture ?",
-        answer: "Le salon est ouvert du mardi au vendredi, de 9h à 12h et de 14h à 19h. Fermé lundi, samedi et dimanche."
+        answer: "Nous sommes ouverts du mardi au vendredi de 9h30 à 19h, et le samedi de 9h à 18h. Fermé lundi et dimanche."
       },
       {
-        question: "Quels services proposez-vous ?",
-        answer: "Je propose toutes les prestations de coiffure pour hommes : coupes classiques et modernes, dégradés, ainsi que les services de barbier (taille de barbe, rasage traditionnel, contours)."
+        question: "Qu'est-ce qu'un concept store masculin ?",
+        answer: "C'est un lieu 4 en 1 : barber shop, espace tatouage, soins esthétiques (visage, épilation) et boutique lifestyle (vêtements, accessoires, produits de soins). Tout pour l'homme au même endroit."
       },
       {
-        question: "Quelle est la différence avec Le Sans rendez-vous ?",
-        answer: "Le Sans rendez-vous (au 17 bis rue de Rivoli) a été repris par Jean-Michel et continue de fonctionner sans rendez-vous. Laurent Coiffure (au 19) est mon nouveau salon où je travaille seul, sur rendez-vous, pour offrir un service plus personnalisé."
+        question: "Proposez-vous des soins esthétiques pour hommes ?",
+        answer: "Oui ! Nous proposons des soins complets du visage (nettoyage, gommage, masque hydratant), de l'épilation (sourcils, zones visage), et des soins de barbe. Un lieu sans jugement où prendre soin de soi."
       },
       {
-        question: "Le salon est-il réservé aux hommes ?",
-        answer: "Oui, Laurent Coiffure est un salon exclusivement masculin, spécialisé dans la coiffure et le barbier pour hommes."
+        question: "Quels produits vendez-vous en boutique ?",
+        answer: "Nous proposons une sélection rigoureuse de vêtements, accessoires (bijoux, lunettes, sacs), et les produits professionnels DEPOT®, marque de référence italienne pour l'entretien masculin."
       },
       {
-        question: "Combien de temps dure une prestation ?",
-        answer: "Comptez environ 30 à 45 minutes pour une coupe, et 15 à 30 minutes pour une barbe, selon la prestation."
+        question: "Comment prendre RDV pour un tatouage ?",
+        answer: "Les rendez-vous tatouage avec theworkinkclass se prennent uniquement par téléphone au 02 59 16 35 20. Les tarifs sont sur devis selon votre projet."
       },
       {
-        question: "Acceptez-vous les paiements par carte ?",
-        answer: "Oui, tous les moyens de paiement sont acceptés : CB, espèces, chèques."
+        question: "Y a-t-il un parking ?",
+        answer: "Oui ! Nous sommes en zone commerciale, en face d'Intermarché. Stationnement gratuit juste devant la boutique."
+      },
+      {
+        question: "Mon fils peut-il venir avec moi ?",
+        answer: "Absolument ! Nous avons une console de jeux et des jouets pour que les enfants patientent confortablement pendant votre prestation."
       }
     ]
   },
 
+  // RÉSEAUX SOCIAUX
+  social: {
+    instagram: {
+      handle: "@latelierdelhomme_pontivy",
+      url: "https://www.instagram.com/latelierdelhomme_pontivy/"
+    }
+  },
+
   // SEO
   seo: {
-    title: "Laurent Coiffure - Coiffeur barbier homme à Pontivy (56) • Laurent Edy",
-    description: "35 ans d'expérience. Coupe homme, barbe, rasage traditionnel sur rendez-vous. Cadre cosy bois & métal. Rue de Rivoli, Pontivy. ☎ 06 09 05 83 58",
+    title: "L'Atelier de l'Homme - Barber Shop, Tattoo & Concept Store Masculin à Pontivy (56)",
+    description: "Concept store 100% masculin à Pontivy : barber shop, tatouage, soins visage, boutique lifestyle. Produits DEPOT®. 5/5 sur 95 avis. Parking gratuit. ☎ 02 59 16 35 20",
     keywords: [
-      "coiffeur homme Pontivy",
+      "barber shop Pontivy",
       "barbier Pontivy",
-      "Laurent Coiffure",
-      "Laurent Edy",
-      "coiffeur Morbihan",
-      "rasage traditionnel 56300",
-      "barber Pontivy",
-      "coiffeur sur rendez-vous",
-      "salon homme Pontivy",
-      "taille barbe Pontivy"
+      "L'Atelier de l'Homme",
+      "concept store homme Pontivy",
+      "tatouage Pontivy",
+      "soins homme Pontivy",
+      "Anaïs Carroaille",
+      "coiffeur homme 56300",
+      "DEPOT Pontivy",
+      "boutique homme Pontivy",
+      "zone commerciale Pontivy"
     ]
   },
 
   // THÈME
   theme: {
-    primary: "slate", // Gris anthracite masculin
-    secondary: "amber", // Or chaleureux
-    accent: "emerald", // Vert élégant
-    warm: "orange" // Cuivré bois/métal
+    primary: "slate", // Masculin moderne
+    secondary: "orange", // Énergie lifestyle
+    accent: "amber", // Chaleur
+    contrast: "emerald" // Fraîcheur
   }
 };
